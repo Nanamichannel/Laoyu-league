@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/ranking/ranking",
+    "pages/schedule/schedule",
+    "pages/team/team",
+    "pages/player/player"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0B3D2E",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "L.LEAGUE 赛事中心",
+    "backgroundColor": "#F2F4F2",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8A9490",
+    "selectedColor": "#0B6E4F",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/ranking/ranking",
+        "text": "榜单"
+      },
+      {
+        "pagePath": "pages/schedule/schedule",
+        "text": "赛程"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
