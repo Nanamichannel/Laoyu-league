@@ -1,0 +1,193 @@
+<view class="page">
+  <!-- 顶部赛事信息条 -->
+  <view class="entry-top-bar">
+    <view style="min-width: 0; flex: 1;">
+      <view class="entry-tour-name">{{tournamentName}}</view>
+      <view class="muted num" style="font-size: 22rpx;">当前进度：{{progressText}}</view>
+    </view>
+    <view class="chip-row" style="gap: 8rpx;">
+      <view class="chip chip-sm {{tab === 'pending' ? 'chip-active' : ''}}" bindtap="switchTab" data-tab="pending">待录入</view>
+      <view class="chip chip-sm {{tab === 'done' ? 'chip-active' : ''}}" bindtap="switchTab" data-tab="done">已录入</view>
+      <view class="chip chip-sm {{tab === 'addDay' ? 'chip-active' : ''}}" bindtap="switchTab" data-tab="addDay">＋新场次</view>
+    </view>
+  </view>
+
+  <!-- 新增赛程表单 -->
+  <view class="card" wx:if="{{tab === 'addDay'}}">
+    <view class="section-title" style="margin-bottom: 14rpx;">新增一场比赛到赛程</view>
+
+    <view class="field-lbl">比赛日期</view>
+    <picker mode="date" value="{{newDayDate}}" bindchange="onNewDayDateChange">
+      <view class="field-input picker-val num">{{newDayDate}}（点击修改日期）</view>
+    </picker>
+
+    <view class="field-lbl">开赛时间（选填）</view>
+    <input class="field-input" value="{{newDayTime}}" placeholder="例如：19:30" bindinput="onNewDayTimeInput" />
+
+    <view class="field-lbl">选择本场 4 支对阵队伍（已选 {{newDayTeamIds.length}} / 4）</view>
+    <view class="chip-row">
+      <view class="chip {{newDayTeamIds.indexOf(item.id) !== -1 ? 'chip-active' : ''}}"
+            wx:for="{{allTeams}}" wx:key="id"
+            bindtap="toggleNewDayTeam" data-id="{{item.id}}">
+        {{item.name}}
+      </view>
+    </view>
+
+    <view class="field-lbl">当日半庄数</view>
+    <view class="chip-row">
+      <view class="chip {{newDayHalfCount === 2 ? 'chip-active' : ''}}" bindtap="setNewDayHalfCount" data-cnt="2">2 个半庄（默认）</view>
+      <view class="chip {{newDayHalfCount === 1 ? 'chip-active' : ''}}" bindtap="setNewDayHalfCount" data-cnt="1">1 个半庄</view>
+    </view>
+
+    <view class="err-text" wx:if="{{newDayError}}">{{newDayError}}</view>
+    <view class="btn-primary" style="margin-top: 22rpx;" bindtap="submitNewDay">添加到赛程并去录入成绩</view>
+  </view>
+
+  <!-- 场次选择 + 成绩录入 -->
+  <block wx:else>
+    <!-- 第一步：选择场次 -->
+    <view class="card">
+      <view class="section-head" bindtap="togglePicker" style="margin-bottom: 10rpx;">
+        <view class="section-title">1. 选择比赛场次</view>
+        <view class="section-more">{{pickerExpanded ? '收起场次列表 ▲' : '切换场次 ▼'}}</view>
+      </view>
+
+      <view class="selected-half-box" wx:if="{{selectedHalfObj}}" bindtap="togglePicker">
+        <view class="selected-half-top">
+          <text class="num" style="font-weight: 700; font-size: 30rpx;">
+            {{selectedHalfObj.dateLabel}} {{selectedHalfObj.weekday}} · 第 {{selectedHalfObj.half}} 半庄
+          </text>
+          <text class="countdown-pill {{selectedHalfObj.done ? 'cd-done' : 'cd-soon'}}">
+            {{selectedHalfObj.done ? '已录入（修改）' : '待录入'}}
+          </text>
+        </view>
+        <view class="muted" style="margin-top: 6rpx; font-size: 22rpx;">
+          {{selectedHalfObj.stageName}} · {{selectedHalfObj.timeText}}
+        </view>
+      </view>
+      <view wx:else class="empty-box" style="padding: 18rpx 0;">
+        {{tab === 'pending' ? '当前全部场次均已录入' : '暂无已录入场次'}}，可切换标签或点「＋新场次」
+      </view>
+
+      <!-- 可选赛程下拉列表 -->
+      <scroll-view class="half-picker-scroll" scroll-y="true" wx:if="{{pickerExpanded}}">
+        <view wx:if="{{!filteredHalves.length}}" class="empty-box" style="padding: 20rpx 0;">该分类暂无场次</view>
+        <view class="half-pick-item {{selectedHalfNum === item.half ? 'half-pick-active' : ''}}"
+              wx:for="{{filteredHalves}}" wx:key="half"
+              bindtap="pickHalf" data-half="{{item.half}}">
+          <view class="half-pick-top">
+            <text class="num" style="font-weight: 600;">{{item.dateLabel}} {{item.weekday}} · 第 {{item.half}} 半庄</text>
+            <text class="muted num" style="font-size: 22rpx;">{{item.done ? '已录' : '待录'}}</text>
+          </view>
+          <view class="muted" style="margin-top: 4rpx; font-size: 22rpx;">{{item.teamNamesText}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 第二步：锁定队伍 & 快捷点选队员 -->
+    <view class="card" wx:if="{{selectedHalfObj}}">
+      <view class="section-head" style="margin-bottom: 12rpx;">
+        <view class="section-title">2. 本场锁定 4 支队伍</view>
+        <view class="muted" style="font-size: 22rpx;">点队名可快捷选队员</view>
+      </view>
+
+      <view class="chip-row">
+        <view class="locked-pill {{t.matchedPlayer ? 'locked-ok' : ''}} {{quickTeamId === t.id ? 'locked-open' : ''}}"
+              wx:for="{{selectedHalfObj.teams}}" wx:for-item="t" wx:key="id"
+              bindtap="tapLockedTeam" data-id="{{t.id}}">
+          <text wx:if="{{t.matchedPlayer}}">✓ {{t.name}} · {{t.matchedPlayer}}</text>
+          <text wx:else>{{t.name}}</text>
+        </view>
+      </view>
+
+      <!-- 点队名展开队员快捷按钮 -->
+      <view class="quick-roster" wx:if="{{quickTeamId}}">
+        <view class="muted" style="font-size: 22rpx; margin-bottom: 10rpx;">点选队员自动填入席位：</view>
+        <view wx:if="{{!quickTeamMembers.length}}" class="muted" style="font-size: 22rpx;">该队暂无历史选手，直接在下方输入新选手 ID 即可</view>
+        <view class="chip-row">
+          <view class="chip" wx:for="{{quickTeamMembers}}" wx:key="name"
+                bindtap="quickPickPlayer" data-name="{{item.name}}" data-team="{{item.team}}">
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 第三步：填写 4 位选手 ID 与分数（自动匹配队伍） -->
+    <view class="card" wx:if="{{selectedHalfObj}}">
+      <view class="section-head" style="margin-bottom: 12rpx;">
+        <view class="section-title">3. 填写选手 ID 与分数</view>
+        <view class="muted" style="font-size: 22rpx;">输入 ID 自动匹配队伍</view>
+      </view>
+
+      <view class="seat-box" wx:for="{{rows}}" wx:key="seat">
+        <view class="seat-head">
+          <view class="seat-label">
+            <text class="seat-num">席位 {{item.seat}}</text>
+            <text class="rank-badge rank-{{item.liveRank}} num" wx:if="{{item.liveRank > 0}}" style="width: 36rpx; height: 36rpx; font-size: 20rpx;">{{item.liveRank}}</text>
+          </view>
+          <view class="match-tag match-{{item.statusKind}}">{{item.statusText}}</view>
+        </view>
+
+        <view class="seat-inputs">
+          <input class="id-input"
+                 value="{{item.player}}"
+                 placeholder="输入选手 ID（自动匹配队伍）"
+                 data-idx="{{index}}"
+                 bindinput="onPlayerInput"
+                 bindfocus="onPlayerFocus" />
+
+          <view class="pt-input-wrap">
+            <view class="sign-btn" data-idx="{{index}}" bindtap="toggleSign">±</view>
+            <input class="pt-input num"
+                   type="text"
+                   value="{{item.ptStr}}"
+                   placeholder="PT如 64.2"
+                   data-idx="{{index}}"
+                   bindinput="onPtInput" />
+          </view>
+        </view>
+
+        <!-- 自动补全列表 -->
+        <view class="auto-list" wx:if="{{item.suggestions.length}}">
+          <view class="auto-item"
+                wx:for="{{item.suggestions}}" wx:for-item="sg" wx:key="name"
+                data-idx="{{index}}" data-name="{{sg.name}}"
+                bindtap="chooseSuggestion">
+            <text style="font-weight: 600;">{{sg.name}}</text>
+            <text class="muted">{{sg.teamName}}</text>
+          </view>
+        </view>
+
+        <!-- 新选手归属队伍选择 -->
+        <view class="new-team-pick" wx:if="{{item.isNewPlayer}}">
+          <text class="muted" style="font-size: 22rpx;">为新选手指定队伍：</text>
+          <view class="chip-row" style="margin-top: 8rpx;">
+            <view class="chip chip-sm {{item.newPlayerTeamId === lt.id ? 'chip-active' : ''}}"
+                  wx:for="{{selectedHalfObj.teams}}" wx:for-item="lt" wx:key="id"
+                  data-idx="{{index}}" data-team="{{lt.id}}"
+                  bindtap="pickNewPlayerTeam">
+              {{lt.name}}
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 合计校验条 -->
+      <view class="sum-bar {{sumZero ? 'sum-ok' : 'sum-warn'}}">
+        <text>四家合计：</text>
+        <text class="num" style="font-weight: 700;">{{sumText}} PT</text>
+        <text class="sum-hint">{{sumZero ? '（零和校验通过）' : '（非零，若有违规罚分请填写备注）'}}</text>
+      </view>
+
+      <input class="note-input"
+             value="{{noteText}}"
+             placeholder="当日备注 / 违规扣分说明（选填）"
+             bindinput="onNoteInput" />
+
+      <view class="err-text" wx:if="{{errorMsg}}">{{errorMsg}}</view>
+
+      <view class="btn-primary" style="margin-top: 20rpx;" bindtap="submitSaveHalf">保存第 {{selectedHalfObj.half}} 半庄成绩</view>
+    </view>
+  </block>
+</view>

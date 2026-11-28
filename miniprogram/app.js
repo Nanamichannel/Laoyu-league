@@ -1,9 +1,13 @@
+var auth = require('./utils/auth.js');
+
 App({
   globalData: {
     leagueName: 'L.LEAGUE',
-    version: '1.0.0'
+    version: '1.0.4',
+    currentPlayerName: '',
+    scheduleFilterIntent: ''
   },
   onLaunch: function () {
-    // 预留：后续接入云开发时在此 wx.cloud.init()
+    this.globalData.currentPlayerName = auth.getCurrentPlayerName();
   }
 });

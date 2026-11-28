@@ -1,0 +1,111 @@
+.tour-card {
+  border: 2rpx solid transparent;
+}
+
+.tour-active {
+  border-color: #0B6E4F;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF7 100%);
+}
+
+.tour-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.tour-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex-wrap: wrap;
+}
+
+.tour-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #16211D;
+}
+
+.patch-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  background: #FFF4E5;
+  color: #B45309;
+}
+
+.tour-bar-track {
+  margin-top: 14rpx;
+  height: 10rpx;
+  background: #E9EFEC;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+
+.tour-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0B3D2E, #0E6B4B);
+  border-radius: 999rpx;
+}
+
+.tour-actions {
+  margin-top: 18rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.tour-entry-btn {
+  flex: 1;
+  height: 70rpx;
+  font-size: 25rpx;
+  padding: 0 20rpx;
+}
+
+.btn-danger-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10rpx 18rpx;
+  border-radius: 14rpx;
+  background: #FCEEEA;
+  color: #C0392B;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.field-lbl {
+  margin: 18rpx 0 10rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #5C6964;
+}
+
+.field-input {
+  height: 80rpx;
+  padding: 0 20rpx;
+  background: #F4F7F5;
+  border: 1rpx solid #DCE5DF;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+}
+
+.field-textarea {
+  width: 100%;
+  min-height: 180rpx;
+  padding: 16rpx 20rpx;
+  background: #F4F7F5;
+  border: 1rpx solid #DCE5DF;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+}
+
+.err-text {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #C0392B;
+}

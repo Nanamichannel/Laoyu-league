@@ -1,0 +1,125 @@
+<view class="page" wx:if="{{team}}">
+  <!-- 队伍头部 -->
+  <view class="hero">
+    <view class="hero-top">
+      <view>
+        <view class="hero-title">{{team.name}}</view>
+        <view class="hero-sub">队伍编号 {{team.id}} · {{team.memberCount}} 名队员 · {{team.gapToCutlineText}}</view>
+      </view>
+      <view class="hero-pill">第 {{team.rank}} 名</view>
+    </view>
+
+    <view class="team-hero-kpi">
+      <view class="team-kpi-item">
+        <view class="team-kpi-val num">{{team.totalText}}</view>
+        <view class="team-kpi-lbl">队伍总分</view>
+      </view>
+      <view class="team-kpi-item">
+        <view class="team-kpi-val num">{{team.n}}</view>
+        <view class="team-kpi-lbl">半庄数</view>
+      </view>
+      <view class="team-kpi-item">
+        <view class="team-kpi-val num">{{team.avgText}}</view>
+        <view class="team-kpi-lbl">场均 PT</view>
+      </view>
+      <view class="team-kpi-item">
+        <view class="team-kpi-val num">{{team.avgRankText}}</view>
+        <view class="team-kpi-lbl">平均顺位</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 本队下次比赛 -->
+  <view class="card">
+    <view class="section-head">
+      <view class="section-title">{{isMyTeam ? '自己队伍下次比赛' : '该队下次比赛'}}</view>
+      <view class="countdown-pill cd-{{nextMatch.countdownKind}}" wx:if="{{nextMatch}}">{{nextMatch.countdownText}}</view>
+    </view>
+
+    <block wx:if="{{nextMatch}}">
+      <view class="next-date num">{{nextMatch.dateLabel}} {{nextMatch.weekday}} · {{nextMatch.timeText}}</view>
+      <view class="muted" style="margin-top: 4rpx; font-size: 24rpx;">{{nextMatch.stageName}} · {{nextMatch.halvesLabel}}</view>
+
+      <view class="chip-row" style="margin-top: 14rpx;">
+        <view class="team-chip" wx:for="{{nextMatch.opponents}}" wx:key="id" bindtap="goTeam" data-id="{{item.id}}">
+          <text>{{item.name}}</text>
+          <text class="muted num">#{{item.rank}} {{item.totalText}}</text>
+        </view>
+      </view>
+
+      <view style="margin-top: 16rpx;" wx:if="{{upcomingMatches.length > 1}}">
+        <view class="btn-ghost" bindtap="toggleUpcoming">
+          {{showAllUpcoming ? '收起后续赛程' : '查看后续全部 ' + upcomingMatches.length + ' 场赛程 ›'}}
+        </view>
+        <view class="upcoming-list" wx:if="{{showAllUpcoming}}">
+          <view class="upcoming-item" wx:for="{{upcomingMatches}}" wx:key="id">
+            <view class="upcoming-top">
+              <text class="num" style="font-weight: 600;">{{item.dateLabel}} {{item.weekday}} · {{item.halvesLabel}}</text>
+              <text class="countdown-pill cd-{{item.countdownKind}}">{{item.countdownText}}</text>
+            </view>
+            <view class="muted" style="margin-top: 4rpx; font-size: 22rpx;">
+              对手：<text wx:for="{{item.opponents}}" wx:for-item="op" wx:key="id">{{op.name}}<text wx:if="{{index < item.opponents.length - 1}}"> / </text></text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-box" style="padding: 16rpx 0;">本阶段已全部完赛</view>
+  </view>
+
+  <!-- 队员名单 -->
+  <view class="card">
+    <view class="section-head">
+      <view class="section-title">队员名单与战绩</view>
+      <view class="muted" style="font-size: 22rpx;">按队内总分降序</view>
+    </view>
+
+    <view class="row {{currentPlayerName && item.name === currentPlayerName ? 'is-me' : ''}}"
+          wx:for="{{team.members}}" wx:key="name"
+          bindtap="goPlayer" data-name="{{item.name}}">
+      <view class="row-left">
+        <view class="rank-badge rank-{{item.teamRank}} num">{{item.teamRank}}</view>
+        <view class="row-main">
+          <view class="row-title-line">
+            <text class="row-name">{{item.name}}</text>
+            <text class="me-tag" wx:if="{{currentPlayerName && item.name === currentPlayerName}}">我</text>
+          </view>
+          <view class="row-sub num">{{item.n}} 半庄 · 场均 {{item.avgText}} · 一位率 {{item.firstRateText}}</view>
+        </view>
+      </view>
+      <view class="row-right">
+        <view class="row-pt num {{item.up ? 'pt-up' : 'pt-down'}}">{{item.totalText}}</view>
+        <view class="row-sub num">总榜 #{{item.rank}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 近期战绩 -->
+  <view class="card">
+    <view class="section-head">
+      <view class="section-title">队伍战绩明细</view>
+      <view class="section-more" wx:if="{{team.history.length > 6}}" bindtap="toggleHistory">
+        {{showAllHistory ? '只看最近 6 场' : '展开全部 ' + team.history.length + ' 场'}}
+      </view>
+    </view>
+
+    <view wx:if="{{!visibleHistory.length}}" class="empty-box">暂无已录入的比赛记录</view>
+    <view class="row {{currentPlayerName && item.player === currentPlayerName ? 'is-me' : ''}}"
+          wx:for="{{visibleHistory}}" wx:key="half"
+          bindtap="goPlayer" data-name="{{item.player}}">
+      <view class="row-left">
+        <view class="rank-badge rank-{{item.rank}} num">{{item.rank}}</view>
+        <view class="row-main">
+          <view class="row-title-line">
+            <text class="row-name">{{item.player}}</text>
+            <text class="note-btn" wx:if="{{item.note}}" catchtap="showNote" data-note="{{item.note}}">⚠</text>
+          </view>
+          <view class="row-sub num">{{item.dateLabel}} {{item.weekday}} · 第 {{item.half}} 半庄</view>
+        </view>
+      </view>
+      <view class="row-right">
+        <view class="row-pt num {{item.up ? 'pt-up' : 'pt-down'}}">{{item.ptText}}</view>
+      </view>
+    </view>
+  </view>
+</view>

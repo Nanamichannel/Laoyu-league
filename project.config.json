@@ -2,7 +2,7 @@
   "description": "L.LEAGUE 赛事中心 · 微信小程序",
   "miniprogramRoot": "miniprogram/",
   "compileType": "miniprogram",
-  "appid": "touristappid",
+  "appid": "wx72f19f5e0d52b35b",
   "projectname": "l-league-match-center",
   "setting": {
     "es6": true,

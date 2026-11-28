@@ -1,0 +1,88 @@
+<view class="page">
+  <!-- 顶部切换：队伍 / 选手 -->
+  <view class="seg-wrap">
+    <view class="seg-btn {{mode === 'teams' ? 'seg-active' : ''}}" bindtap="switchMode" data-mode="teams">队伍榜 (8)</view>
+    <view class="seg-btn {{mode === 'players' ? 'seg-active' : ''}}" bindtap="switchMode" data-mode="players">选手榜 (36)</view>
+  </view>
+
+  <!-- 队伍榜 -->
+  <view class="card" wx:if="{{mode === 'teams'}}">
+    <view class="section-head">
+      <view class="section-title">队伍积分榜</view>
+      <view class="muted" style="font-size: 22rpx;">按队伍总 PT 排序</view>
+    </view>
+
+    <block wx:for="{{teams}}" wx:key="id">
+      <view class="cutline" wx:if="{{index === 4}}">
+        <view class="cutline-line"></view>
+        <text class="cutline-text">以上为前 4 晋级区</text>
+        <view class="cutline-line"></view>
+      </view>
+      <view class="row {{myTeamId && item.id === myTeamId ? 'is-my-team' : ''}}"
+            bindtap="goTeam" data-id="{{item.id}}">
+        <view class="row-left">
+          <view class="rank-badge rank-{{item.rank}} num">{{item.rank}}</view>
+          <view class="row-main">
+            <view class="row-title-line">
+              <text class="row-name">{{item.name}}</text>
+              <text class="team-tag" wx:if="{{myTeamId && item.id === myTeamId}}">我队</text>
+            </view>
+            <view class="row-sub num">{{item.n}} 半庄 · 场均 {{item.avgText}} · 均顺 {{item.avgRankText}}</view>
+            <view class="form-dots" style="margin-top: 8rpx;" wx:if="{{item.recentRanks.length}}">
+              <text class="muted" style="font-size: 20rpx;">近4场</text>
+              <text class="form-dot rank-{{rk}} num" wx:for="{{item.recentRanks}}" wx:for-item="rk" wx:key="*this">{{rk}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="row-right">
+          <view class="row-pt num {{item.up ? 'pt-up' : 'pt-down'}}">{{item.totalText}}</view>
+          <view class="row-sub num">{{item.gapToFirstText}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 选手榜 -->
+  <block wx:else>
+    <view class="card" style="padding: 20rpx 24rpx;">
+      <view class="search-box">
+        <input class="search-input"
+               value="{{keyword}}"
+               placeholder="搜索选手 ID 或队伍名称"
+               bindinput="onSearchInput" />
+        <view class="clear-btn" wx:if="{{keyword}}" bindtap="clearSearch">清除</view>
+      </view>
+
+      <view class="chip-row" style="margin-top: 16rpx;">
+        <view class="chip {{sortBy === 'total' ? 'chip-active' : ''}}" bindtap="switchSort" data-sort="total">总积分</view>
+        <view class="chip {{sortBy === 'avg' ? 'chip-active' : ''}}" bindtap="switchSort" data-sort="avg">场均</view>
+        <view class="chip {{sortBy === 'firstRate' ? 'chip-active' : ''}}" bindtap="switchSort" data-sort="firstRate">一位率</view>
+        <view class="chip {{sortBy === 'avoid4Rate' ? 'chip-active' : ''}}" bindtap="switchSort" data-sort="avoid4Rate">避四率</view>
+        <view class="chip {{sortBy === 'avgRank' ? 'chip-active' : ''}}" bindtap="switchSort" data-sort="avgRank">均顺</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view wx:if="{{!players.length}}" class="empty-box">未找到匹配的选手，请更换关键词试试</view>
+      <view class="row {{currentPlayerName && item.name === currentPlayerName ? 'is-me' : (myTeamId && item.team === myTeamId ? 'is-my-team' : '')}}"
+            wx:for="{{players}}" wx:key="name"
+            bindtap="goPlayer" data-name="{{item.name}}">
+        <view class="row-left">
+          <view class="rank-badge rank-{{item.displayRank}} num">{{item.displayRank}}</view>
+          <view class="row-main">
+            <view class="row-title-line">
+              <text class="row-name">{{item.name}}</text>
+              <text class="me-tag" wx:if="{{currentPlayerName && item.name === currentPlayerName}}">我</text>
+              <text class="team-tag" wx:elif="{{myTeamId && item.team === myTeamId}}">我队</text>
+            </view>
+            <view class="row-sub num">{{item.teamName}} · {{item.n}}半庄 · 均{{item.avgText}} · 一位{{item.firstRateText}}</view>
+          </view>
+        </view>
+        <view class="row-right">
+          <view class="row-pt num {{item.mainUp ? 'pt-up' : 'pt-down'}}">{{item.mainVal}}</view>
+          <view class="row-sub num" wx:if="{{sortBy !== 'total'}}">总 {{item.totalText}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

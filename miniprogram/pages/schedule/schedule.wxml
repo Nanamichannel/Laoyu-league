@@ -1,0 +1,77 @@
+<view class="sched-wrap">
+  <!-- 顶部筛选栏 -->
+  <view class="sched-header">
+    <view class="chip-row">
+      <view class="chip {{filter === 'all' ? 'chip-active' : ''}}" bindtap="setFilter" data-filter="all">全部</view>
+      <view class="chip {{filter === 'upcoming' ? 'chip-active' : ''}}" bindtap="setFilter" data-filter="upcoming">未完赛</view>
+      <view class="chip {{filter === 'done' ? 'chip-active' : ''}}" bindtap="setFilter" data-filter="done">已完赛</view>
+      <view class="chip {{filter === 'myteam' ? 'chip-active' : ''}}" bindtap="setFilter" data-filter="myteam">
+        {{myTeamName ? '我队 · ' + myTeamName : '仅看我队'}}
+      </view>
+    </view>
+
+    <view class="jump-bar" wx:if="{{latestDoneId || nextMatchId}}">
+      <view class="btn-ghost" wx:if="{{latestDoneId}}" bindtap="jumpToLatest">跳到最新战报</view>
+      <view class="btn-ghost" wx:if="{{nextMatchId}}" bindtap="jumpToNext">跳到下场未赛</view>
+      <view class="muted num" style="margin-left: auto; font-size: 22rpx;">共 {{days.length}} 个比赛日</view>
+    </view>
+  </view>
+
+  <!-- 赛程列表 -->
+  <scroll-view class="sched-scroll" scroll-y="true" scroll-into-view="{{scrollIntoId}}" scroll-with-animation="true">
+    <view class="sched-list">
+      <view wx:if="{{!days.length}}" class="card empty-box">当前筛选条件下暂无比赛日</view>
+
+      <view class="card" wx:for="{{days}}" wx:key="id" id="{{item.id}}">
+        <view class="day-head">
+          <view>
+            <view class="day-title num">
+              {{item.dateLabel}} {{item.weekday}}
+              <text class="day-time" wx:if="{{item.time}}">{{item.time}}</text>
+            </view>
+            <view class="muted" style="font-size: 22rpx; margin-top: 2rpx;">{{item.stageName}} · {{item.halvesLabel}}</view>
+          </view>
+          <view class="day-right">
+            <view class="note-btn" wx:if="{{item.note}}" bindtap="showDayNote" data-note="{{item.note}}">⚠ 备注</view>
+            <view class="countdown-pill cd-{{item.countdownKind}}">{{item.countdownText}}</view>
+          </view>
+        </view>
+
+        <view class="chip-row" style="margin-top: 14rpx;">
+          <view class="team-chip {{myTeamId && t.id === myTeamId ? 'team-chip-me' : ''}}"
+                wx:for="{{item.teams}}" wx:for-item="t" wx:key="id"
+                bindtap="goTeam" data-id="{{t.id}}">
+            <text>{{t.name}}</text>
+            <text class="muted num">#{{t.rank}}</text>
+          </view>
+        </view>
+
+        <view class="half-sec" wx:for="{{item.halves}}" wx:for-item="h" wx:key="half">
+          <block wx:if="{{h.done}}">
+            <view class="half-label num">第 {{h.half}} 半庄</view>
+            <view class="row {{currentPlayerName && r.player === currentPlayerName ? 'is-me' : (myTeamId && r.team === myTeamId ? 'is-my-team' : '')}}"
+                  wx:for="{{h.rows}}" wx:for-item="r" wx:key="player"
+                  bindtap="goPlayer" data-name="{{r.player}}">
+              <view class="row-left">
+                <view class="rank-badge rank-{{r.rank}} num">{{r.rank}}</view>
+                <view class="row-main">
+                  <view class="row-title-line">
+                    <text class="row-name">{{r.player}}</text>
+                    <text class="me-tag" wx:if="{{currentPlayerName && r.player === currentPlayerName}}">我</text>
+                  </view>
+                  <view class="row-sub">{{r.teamName}}</view>
+                </view>
+              </view>
+              <view class="row-right">
+                <view class="row-pt num {{r.up ? 'pt-up' : 'pt-down'}}">{{r.ptText}}</view>
+              </view>
+            </view>
+          </block>
+          <view wx:else class="half-pending num">
+            第 {{h.half}} 半庄 · 未开赛 / 待录入
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

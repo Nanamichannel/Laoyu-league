@@ -1,0 +1,138 @@
+<view class="page {{thunderShaking ? 'thunder-shake' : ''}}" wx:if="{{player}}">
+  <!-- 满屏 30fps 雷霆特效 Canvas 层 -->
+  <canvas type="2d" id="thunderCanvas" class="thunder-canvas" wx:if="{{thunderCanvasVisible}}"></canvas>
+
+  <!-- 雷霆降临视觉横幅 -->
+  <view class="thunder-banner" wx:if="{{thunderBannerVisible}}">
+    <view class="thunder-banner-kicker">{{bannerKicker}}</view>
+    <view class="thunder-banner-main">{{bannerMain}}</view>
+    <view class="thunder-banner-sub">{{bannerSub}}</view>
+  </view>
+
+  <!-- 选手头部 -->
+  <view class="hero {{thunderTheme ? 'hero-thunder' : ''}}">
+    <view class="hero-top">
+      <view class="hero-left-wrap">
+        <image wx:if="{{thunderTheme}}"
+               class="polaris-avatar"
+               src="{{polarisAvatar}}"
+               mode="aspectFill"
+               bindtap="flipPolarisAvatar" />
+        <view style="min-width: 0; flex: 1;">
+          <view class="hero-title-row">
+            <view class="hero-title">{{player.name}}</view>
+            <view class="thunder-badge" wx:if="{{thunderTheme}}">⚡ 电眼觉醒</view>
+          </view>
+          <view class="hero-sub" bindtap="goTeam" data-id="{{player.team}}">
+            {{player.teamName}}（队内 #{{player.teamRank}}/{{player.teamSize}}）· 点击查看队伍 ›
+          </view>
+        </view>
+      </view>
+      <view class="hero-pill {{thunderTheme ? 'hero-pill-thunder' : ''}}">总榜 #{{player.rank}}</view>
+    </view>
+
+    <view class="player-hero-bottom">
+      <view class="player-total num {{thunderTheme ? 'player-total-thunder' : ''}}">{{player.totalText}} <text class="pt-unit">PT</text></view>
+      <view class="player-actions">
+        <view class="btn-ghost-dark btn-thunder-replay" wx:if="{{thunderTheme}}" bindtap="replayThunder">⚡ 再被电一次</view>
+        <view class="btn-ghost-dark" bindtap="copyStats">复制战绩</view>
+        <view class="btn-ghost-dark {{isCurrentLogin ? 'btn-active-me' : ''}}" bindtap="setAsMyId">
+          {{isCurrentLogin ? '当前登录 ID ›' : '设为我的 ID'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核心指标 -->
+  <view class="card">
+    <view class="section-head">
+      <view class="section-title">个人战绩指标</view>
+      <view class="form-dots" wx:if="{{player.recentRanks.length}}">
+        <text class="muted" style="font-size: 22rpx;">近期</text>
+        <text class="form-dot rank-{{rk}} num" wx:for="{{player.recentRanks}}" wx:for-item="rk" wx:key="*this">{{rk}}</text>
+      </view>
+    </view>
+
+    <view class="kpi-grid">
+      <view class="kpi-box">
+        <view class="kpi-val num">{{player.n}}</view>
+        <view class="kpi-lbl">半庄数</view>
+      </view>
+      <view class="kpi-box">
+        <view class="kpi-val num {{player.avgUp ? 'pt-up' : 'pt-down'}}">{{player.avgText}}</view>
+        <view class="kpi-lbl">场均 PT</view>
+      </view>
+      <view class="kpi-box">
+        <view class="kpi-val num">{{player.firstRateText}}</view>
+        <view class="kpi-lbl">一位率</view>
+      </view>
+      <view class="kpi-box">
+        <view class="kpi-val num">{{player.top2RateText}}</view>
+        <view class="kpi-lbl">连对率</view>
+      </view>
+      <view class="kpi-box">
+        <view class="kpi-val num">{{player.avoid4RateText}}</view>
+        <view class="kpi-lbl">避四率</view>
+      </view>
+      <view class="kpi-box">
+        <view class="kpi-val num">{{player.avgRankText}}</view>
+        <view class="kpi-lbl">平均顺位</view>
+      </view>
+    </view>
+
+    <view class="ext-row">
+      <view class="ext-pill">最高单场 <text class="num pt-up">{{player.bestText}}</text></view>
+      <view class="ext-pill">最低单场 <text class="num pt-down">{{player.worstText}}</text></view>
+    </view>
+  </view>
+
+  <!-- 顺位分布 -->
+  <view class="card">
+    <view class="section-title" style="margin-bottom: 16rpx;">顺位分布</view>
+    <view class="dist-row" wx:for="{{player.rankBars}}" wx:key="rank">
+      <view class="dist-lbl">{{item.label}}</view>
+      <view class="dist-track">
+        <view class="dist-fill dist-rank-{{item.rank}}" style="width: {{item.pct}}%;"></view>
+      </view>
+      <view class="dist-val num">{{item.count}} 次（{{item.pctText}}）</view>
+    </view>
+  </view>
+
+  <!-- 逐半庄记录 -->
+  <view class="card">
+    <view class="section-head">
+      <view class="section-title">逐半庄记录</view>
+      <view class="muted" style="font-size: 22rpx;">点击展开同桌 3 名对手</view>
+    </view>
+
+    <view wx:if="{{!player.history.length}}" class="empty-box">暂无已录入的半庄记录</view>
+    <view class="hist-item" wx:for="{{player.history}}" wx:key="half">
+      <view class="row" bindtap="toggleHalfExpand" data-half="{{item.half}}">
+        <view class="row-left">
+          <view class="rank-badge rank-{{item.rank}} num">{{item.rank}}</view>
+          <view class="row-main">
+            <view class="row-title-line">
+              <text class="row-name num">{{item.dateLabel}} {{item.weekday}} · 第 {{item.half}} 半庄</text>
+              <text class="note-btn" wx:if="{{item.note}}" catchtap="showNote" data-note="{{item.note}}">⚠</text>
+            </view>
+            <view class="row-sub">{{expandedHalf === item.half ? '收起同桌详情 ▲' : '查看同桌对手 ▼'}}</view>
+          </view>
+        </view>
+        <view class="row-right">
+          <view class="row-pt num {{item.up ? 'pt-up' : 'pt-down'}}">{{item.ptText}}</view>
+        </view>
+      </view>
+
+      <view class="table-expand" wx:if="{{expandedHalf === item.half}}">
+        <view class="expand-row {{r.player === player.name ? 'expand-me' : ''}}"
+              wx:for="{{item.rows}}" wx:for-item="r" wx:key="player"
+              bindtap="goPlayer" data-name="{{r.player}}">
+          <text class="rank-badge rank-{{r.rank}} num" style="width: 36rpx; height: 36rpx; font-size: 20rpx;">{{r.rank}}</text>
+          <text class="expand-name">{{r.player}}</text>
+          <text class="muted expand-team">{{r.teamName}}</text>
+          <text class="num {{r.up ? 'pt-up' : 'pt-down'}}" style="font-weight: 700;">{{r.ptText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,278 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const { execFileSync } = require('child_process');
+
+const ROOT = path.join(__dirname, '..');
+const MP_DIR = path.join(ROOT, 'miniprogram');
+
+// 为 auth.js 提供内存版 wx stub
+const memStore = {};
+global.wx = {
+  getStorageSync: (k) => (Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : ''),
+  setStorageSync: (k, v) => { memStore[k] = v; },
+  removeStorageSync: (k) => { delete memStore[k]; }
+};
+global.getApp = () => ({ globalData: { currentPlayerName: '' } });
+
+const stats = require(path.join(MP_DIR, 'utils/stats.js'));
+const auth = require(path.join(MP_DIR, 'utils/auth.js'));
+const fmt = require(path.join(MP_DIR, 'utils/format.js'));
+const thunder = require(path.join(MP_DIR, 'utils/thunder.js'));
+const store = require(path.join(MP_DIR, 'utils/leagueStore.js'));
+
+function parseBenchmark() {
+  const md = fs.readFileSync(path.join(ROOT, 'docs/对账基准.md'), 'utf8');
+  const lines = md.split(/\r?\n/);
+  const teams = [];
+  const players = [];
+  let section = '';
+
+  for (const line of lines) {
+    if (line.startsWith('## 队伍榜')) { section = 'teams'; continue; }
+    if (line.startsWith('## 选手榜')) { section = 'top20'; continue; }
+    if (line.startsWith('## 全量选手')) { section = 'players'; continue; }
+    if (!line.startsWith('|') || line.startsWith('|---') || line.includes('| # |') || line.includes('| 选手 | 队伍 | 总分 |')) {
+      continue;
+    }
+    const cols = line.split('|').slice(1, -1).map(s => s.trim());
+    if (section === 'teams' && cols.length === 6) {
+      const m = cols[1].match(/^(.+)\s+\(([A-H])\)$/);
+      assert(m, 'Unexpected team format: ' + cols[1]);
+      teams.push({
+        rank: Number(cols[0]),
+        name: m[1],
+        id: m[2],
+        total: Number(cols[2]),
+        n: Number(cols[3]),
+        avg: Number(cols[4]),
+        members: Number(cols[5])
+      });
+    } else if (section === 'players' && cols.length === 6) {
+      players.push({
+        name: cols[0],
+        teamName: cols[1],
+        total: Number(cols[2]),
+        n: Number(cols[3]),
+        avg: Number(cols[4]),
+        ranks: cols[5].split('/').map(Number)
+      });
+    }
+  }
+  return { teams, players };
+}
+
+function walkFiles(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkFiles(full, out);
+    else out.push(full);
+  }
+  return out;
+}
+
+function run() {
+  const bench = parseBenchmark();
+  assert.strictEqual(bench.teams.length, 8, 'Benchmark teams count should be 8');
+  assert.strictEqual(bench.players.length, 36, 'Benchmark players count should be 36');
+
+  const s = stats.build();
+  assert.strictEqual(s.progress.done, 26, 'progress.done should be 26');
+  assert.strictEqual(s.progress.total, 84, 'progress.total should be 84');
+  assert.strictEqual(s.teams.length, 8, 'teams count should be 8');
+  assert.strictEqual(s.players.length, 36, 'players count should be 36');
+
+  // 1) 逐队对账
+  for (const bt of bench.teams) {
+    const t = s.teams[bt.rank - 1];
+    assert(t, 'Missing team rank ' + bt.rank);
+    assert.strictEqual(t.rank, bt.rank, `Team rank mismatch for ${bt.name}`);
+    assert.strictEqual(t.id, bt.id, `Team id mismatch for ${bt.name}`);
+    assert.strictEqual(t.name, bt.name, `Team name mismatch for ${bt.id}`);
+    assert.strictEqual(t.total.toFixed(1), bt.total.toFixed(1), `Team total mismatch for ${bt.name}`);
+    assert.strictEqual(t.n, bt.n, `Team n mismatch for ${bt.name}`);
+    assert.strictEqual(t.avg.toFixed(1), bt.avg.toFixed(1), `Team avg mismatch for ${bt.name}`);
+    assert.strictEqual(t.memberCount, bt.members, `Team members mismatch for ${bt.name}`);
+  }
+
+  // 2) 逐选手对账
+  for (let i = 0; i < bench.players.length; i++) {
+    const bp = bench.players[i];
+    const p = s.players[i];
+    assert(p, 'Missing player at index ' + i);
+    assert.strictEqual(p.name, bp.name, `Player order/name mismatch at #${i + 1}: got ${p.name}, want ${bp.name}`);
+    assert.strictEqual(p.rank, i + 1, `Player rank mismatch for ${bp.name}`);
+    assert.strictEqual(p.teamName, bp.teamName, `Player team mismatch for ${bp.name}`);
+    assert.strictEqual(p.total.toFixed(1), bp.total.toFixed(1), `Player total mismatch for ${bp.name}`);
+    assert.strictEqual(p.n, bp.n, `Player n mismatch for ${bp.name}`);
+    assert.strictEqual(p.avg.toFixed(1), bp.avg.toFixed(1), `Player avg mismatch for ${bp.name}`);
+    assert.deepStrictEqual(p.ranks, bp.ranks, `Player ranks mismatch for ${bp.name}`);
+  }
+
+  // 3) 备注检查（不二次扣分，只做展示）
+  assert(stats.noteFor('2026-10-30', 'regular').includes('boom'), 'Missing 2026-10-30 note');
+  assert(stats.noteFor('2026-11-01', 'regular').includes('20 PT'), 'Missing 2026-11-01 note');
+
+  // 4) 赛程与下次比赛查询（2026-11-28 与 2026-12-20 降级）
+  for (const t of s.teams) {
+    const nextOnToday = stats.getNextMatchForTeam(t.id, '2026-11-28');
+    assert(nextOnToday, `Team ${t.id} should have next match on 2026-11-28`);
+    assert(nextOnToday.date >= '2026-11-28', `Team ${t.id} next match on 2026-11-28 should be >= 2026-11-28, got ${nextOnToday.date}`);
+    assert.strictEqual(nextOnToday.opponents.length, 3, `Team ${t.id} should have 3 opponents`);
+
+    const nextFallback = stats.getNextMatchForTeam(t.id, '2026-12-20');
+    assert(nextFallback, `Team ${t.id} should fallback to earliest uncompleted match`);
+    assert(!nextFallback.allDone, `Team ${t.id} fallback match must be uncompleted`);
+  }
+  const globalNext = stats.getNextGlobalMatch('2026-11-28');
+  assert(globalNext && globalNext.date === '2026-11-28', 'Global next match on 2026-11-28 should be 2026-11-28');
+
+  // 5) 选手 ID 登录校验（含大小写不敏感、无效 ID、退出）
+  assert.strictEqual(auth.getCurrentPlayerName(), '', 'Initial auth should be empty');
+  const failRes = auth.loginById('不存在的选手');
+  assert.strictEqual(failRes.ok, false, 'Invalid player should fail login');
+  const exactRes = auth.loginById('知弦');
+  assert.strictEqual(exactRes.ok, true, 'Exact login should succeed');
+  assert.strictEqual(auth.getCurrentPlayerName(), '知弦');
+  const ciRes = auth.loginById('  MIOMIO ');
+  assert.strictEqual(ciRes.ok, true, 'Case-insensitive login should succeed');
+  assert.strictEqual(ciRes.player.name, 'miomio');
+  assert.strictEqual(auth.getCurrentPlayer().teamName, '叠词词');
+  auth.logout();
+  assert.strictEqual(auth.getCurrentPlayerName(), '', 'Logout should clear current player');
+
+  // 6) 日期解析校验
+  assert.strictEqual(fmt.diffDays('2026-11-28', '2026-11-29'), 1);
+  assert.strictEqual(fmt.weekdayLabel('2026-11-28'), '周六');
+
+  // 6.5) zjPolaris 雷霆彩蛋触发判定校验
+  assert.strictEqual(thunder.shouldTriggerThunder('zjPolaris', '', 'ranking_players'), true, 'Guest from ranking_players should trigger thunder');
+  assert.strictEqual(thunder.shouldTriggerThunder('zjPolaris', '知弦', 'ranking_players'), true, 'Other player from ranking_players should trigger thunder');
+  assert.strictEqual(thunder.shouldTriggerThunder('zjPolaris', 'zjPolaris', 'ranking_players'), false, 'zjPolaris self should NOT trigger thunder');
+  assert.strictEqual(thunder.shouldTriggerThunder('zjPolaris', 'zjpolaris', 'ranking_players'), false, 'Case-insensitive self should NOT trigger thunder');
+  assert.strictEqual(thunder.shouldTriggerThunder('zjPolaris', '知弦', ''), false, 'Non-ranking entry should NOT trigger thunder');
+  assert.strictEqual(thunder.shouldTriggerThunder('知弦', '十一', 'ranking_players'), false, 'Other target player should NOT trigger thunder');
+  const rankingJs = fs.readFileSync(path.join(MP_DIR, 'pages/ranking/ranking.js'), 'utf8');
+  assert(rankingJs.includes('from=ranking_players'), 'ranking.js must pass from=ranking_players');
+  for (const imgName of ['polaris_1.jpg', 'polaris_2.jpg']) {
+    const imgPath = path.join(MP_DIR, 'assets', imgName);
+    assert(fs.existsSync(imgPath), 'Missing asset: ' + imgPath);
+    assert(fs.statSync(imgPath).size < 120 * 1024, 'Asset too large: ' + imgName);
+  }
+
+  // 6.8) 多赛事切换、新增与赛果录入校验
+  assert.strictEqual(s.tournamentName, '捞鱼雀庄10月团队赛', 'Default tournament name mismatch');
+
+  // 在内置赛事录入第 27 半庄（赛程锁定队伍为 A/B/G/H）
+  const wrongTeamRes = store.saveHalfResult(store.BUILTIN_ID, {
+    half: 27,
+    date: '2026-11-10',
+    stage: 'regular',
+    entries: [
+      { player: '知弦', team: 'E', pt: '40' },
+      { player: 'miomio', team: 'B', pt: '10' },
+      { player: '十一', team: 'G', pt: '-20' },
+      { player: '月零', team: 'H', pt: '-30' }
+    ]
+  });
+  assert.strictEqual(wrongTeamRes.ok, false, 'Should reject player whose team is not in scheduled teams');
+
+  const okHalf27 = store.saveHalfResult(store.BUILTIN_ID, {
+    half: 27,
+    date: '2026-11-10',
+    stage: 'regular',
+    entries: [
+      { player: '羊驼', team: '', pt: '42.5' },
+      { player: 'miomio', team: '', pt: '12.5' },
+      { player: '十一', team: '', pt: '-15.0' },
+      { player: '月零', team: '', pt: '-40.0' }
+    ]
+  });
+  assert.strictEqual(okHalf27.ok, true, 'Valid half 27 entry should auto-match teams and save');
+  stats.invalidateCache();
+  assert.strictEqual(stats.build().progress.done, 27, 'Progress done should become 27 after saving half 27');
+
+  store.resetBuiltInPatch();
+  stats.invalidateCache();
+  assert.strictEqual(stats.build().progress.done, 26, 'Reset patch should restore 26 done halves');
+
+  // 新建自定义比赛、添加赛程、录入赛果、导入导出与删除
+  const created = store.createTournament({
+    name: '捞鱼雀庄11月团队赛',
+    stage: 'regular',
+    copyFromId: store.BUILTIN_ID,
+    setActive: true
+  });
+  assert.strictEqual(created.ok, true, 'Creating copied tournament should succeed');
+  const newTid = created.tournament.id;
+  assert.strictEqual(stats.build().tournamentName, '捞鱼雀庄11月团队赛');
+  assert.strictEqual(stats.build().progress.done, 0);
+
+  const dayAdded = store.addScheduleDay(newTid, {
+    date: '2026-11-28',
+    time: '20:00',
+    teamIds: ['A', 'C', 'E', 'G'],
+    halfCount: 2
+  });
+  assert.strictEqual(dayAdded.ok, true, 'Adding schedule day should succeed');
+  const firstH = dayAdded.day.halves[0];
+
+  const savedCustomHalf = store.saveHalfResult(newTid, {
+    half: firstH,
+    date: '2026-11-28',
+    stage: 'regular',
+    entries: [
+      { player: '飞鹰', team: '', pt: '50' },
+      { player: 'zjpolaris', team: '', pt: '10' },
+      { player: '知弦', team: '', pt: '-20' },
+      { player: '十一', team: '', pt: '-40' }
+    ]
+  });
+  assert.strictEqual(savedCustomHalf.ok, true, 'Saving custom tournament half with case-insensitive ID should succeed');
+  stats.invalidateCache();
+  assert.strictEqual(stats.build().progress.done, 1);
+  assert.strictEqual(stats.getPlayer('zjPolaris').totalText, '+10.0');
+
+  const exported = store.exportTournamentJson(newTid);
+  const imported = store.importTournamentJson(exported, false);
+  assert.strictEqual(imported.ok, true, 'Export/Import JSON should succeed');
+
+  assert.strictEqual(store.deleteCustomTournament(imported.tournament.id).ok, true);
+  assert.strictEqual(store.deleteCustomTournament(newTid).ok, true);
+  stats.invalidateCache();
+  assert.strictEqual(stats.build().tournamentId, store.BUILTIN_ID, 'Deleting active custom tournament should fallback to built-in');
+
+  // 7) 工程结构、JSON、JS 语法与 iOS/小程序兼容性扫描
+  const appJson = JSON.parse(fs.readFileSync(path.join(MP_DIR, 'app.json'), 'utf8'));
+  for (const pagePath of appJson.pages) {
+    for (const ext of ['.js', '.json', '.wxml', '.wxss']) {
+      const f = path.join(MP_DIR, pagePath + ext);
+      assert(fs.existsSync(f), 'Missing page file: ' + f);
+    }
+  }
+  for (const tab of appJson.tabBar.list) {
+    assert(appJson.pages.includes(tab.pagePath), 'tabBar page not in app.json pages: ' + tab.pagePath);
+  }
+
+  const allFiles = walkFiles(MP_DIR);
+  for (const f of allFiles) {
+    if (f.endsWith('.json')) {
+      JSON.parse(fs.readFileSync(f, 'utf8'));
+    } else if (f.endsWith('.js')) {
+      execFileSync(process.execPath, ['--check', f], { stdio: 'pipe' });
+      if (!f.endsWith(path.join('data', 'league.js'))) {
+        const src = fs.readFileSync(f, 'utf8');
+        assert(!src.includes('Object.values'), `Forbidden Object.values in ${f}`);
+        assert(!src.includes('.flat('), `Forbidden .flat( in ${f}`);
+        assert(!/new Date\(['"]\d{4}-\d{2}-\d{2}/.test(src), `Forbidden new Date('YYYY-MM-DD') in ${f}`);
+      }
+    }
+  }
+
+  console.log('ALL VERIFICATION CHECKS PASSED:');
+  console.log('- 8 teams & 36 players matched docs/对账基准.md 100%');
+  console.log('- auth.js login/logout & next-match queries passed');
+  console.log('- 6 pages (24 files), JSON/JS syntax, and iOS compatibility scan passed');
+}
+
+run();

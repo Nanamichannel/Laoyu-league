@@ -1,0 +1,109 @@
+<view class="page">
+  <!-- 顶部说明 -->
+  <view class="hero">
+    <view class="hero-top">
+      <view>
+        <view class="hero-title" style="font-size: 38rpx;">赛事切换与管理</view>
+        <view class="hero-sub">可切换不同比赛、添加新比赛，或为已添加的比赛录入/修改赛果</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已添加的比赛列表 -->
+  <view class="card tour-card {{item.isActive ? 'tour-active' : ''}}" wx:for="{{tournaments}}" wx:key="id">
+    <view class="tour-head">
+      <view style="min-width: 0; flex: 1;">
+        <view class="tour-title-row">
+          <text class="tour-name">{{item.name}}</text>
+          <text class="me-tag" wx:if="{{item.isActive}}">当前显示</text>
+          <text class="patch-tag" wx:if="{{item.hasLocalPatch}}">已本地更新</text>
+        </view>
+        <view class="muted num" style="margin-top: 6rpx; font-size: 22rpx;">
+          {{item.stageName}} · {{item.teamCount}} 支队伍 · {{item.playerCount}} 名选手 · {{item.doneHalves}}/{{item.totalHalves}} 半庄 ({{item.pct}}%)
+        </view>
+      </view>
+    </view>
+
+    <view class="tour-bar-track">
+      <view class="tour-bar-fill" style="width: {{item.pct}}%;"></view>
+    </view>
+
+    <view class="tour-actions">
+      <view class="btn-ghost" wx:if="{{!item.isActive}}" bindtap="switchTournament" data-id="{{item.id}}">切换到此赛事</view>
+      <view class="btn-primary tour-entry-btn" bindtap="goMatchEntry" data-id="{{item.id}}">录入 / 更新比赛信息 ›</view>
+      <view class="btn-danger-ghost" wx:if="{{!item.builtIn}}" bindtap="deleteTournament" data-id="{{item.id}}" data-name="{{item.name}}">删除</view>
+      <view class="btn-danger-ghost" wx:elif="{{item.hasLocalPatch}}" bindtap="resetBuiltIn">还原默认</view>
+    </view>
+  </view>
+
+  <!-- 添加其他比赛 -->
+  <view class="card">
+    <view class="section-head" bindtap="toggleAddForm" style="margin-bottom: {{showAddForm ? '18rpx' : '0'}};">
+      <view class="section-title">＋ 添加其他比赛</view>
+      <view class="section-more">{{showAddForm ? '收起 ▲' : '新建赛事 ▼'}}</view>
+    </view>
+
+    <block wx:if="{{showAddForm}}">
+      <view class="field-lbl">比赛名称</view>
+      <input class="field-input"
+             value="{{newName}}"
+             placeholder="例如：捞鱼雀庄11月团队赛"
+             bindinput="onNewNameInput" />
+
+      <view class="field-lbl">赛事阶段</view>
+      <view class="chip-row">
+        <view class="chip {{newStage === 'regular' ? 'chip-active' : ''}}" bindtap="selectStage" data-stage="regular">常规赛</view>
+        <view class="chip {{newStage === 'semi' ? 'chip-active' : ''}}" bindtap="selectStage" data-stage="semi">半决赛</view>
+        <view class="chip {{newStage === 'final' ? 'chip-active' : ''}}" bindtap="selectStage" data-stage="final">决赛</view>
+      </view>
+
+      <view class="field-lbl">队伍与选手名单</view>
+      <view class="chip-row">
+        <view class="chip {{rosterMode === 'copy' ? 'chip-active' : ''}}" bindtap="selectRosterMode" data-mode="copy">沿用已有比赛队伍与选手</view>
+        <view class="chip {{rosterMode === 'custom' ? 'chip-active' : ''}}" bindtap="selectRosterMode" data-mode="custom">自定义队伍名称</view>
+      </view>
+
+      <view wx:if="{{rosterMode === 'copy'}}" style="margin-top: 14rpx;">
+        <view class="muted" style="font-size: 22rpx; margin-bottom: 8rpx;">选择复制来源：</view>
+        <view class="chip-row">
+          <view class="chip {{copySourceId === item.id ? 'chip-active' : ''}}"
+                wx:for="{{tournaments}}" wx:key="id"
+                bindtap="selectCopySource" data-id="{{item.id}}">
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+
+      <view wx:else style="margin-top: 14rpx;">
+        <textarea class="field-textarea"
+                  value="{{customTeamLines}}"
+                  placeholder="每行输入一个队名（至少 4 支队伍），例如：\n动物园\n叠词词\n吃一好难\n猪死你"
+                  bindinput="onCustomTeamsInput" />
+      </view>
+
+      <view class="err-text" wx:if="{{formError}}">{{formError}}</view>
+
+      <view class="btn-primary" style="margin-top: 22rpx;" bindtap="submitCreate">创建并切换到该比赛</view>
+    </block>
+  </view>
+
+  <!-- 备份导出与导入 -->
+  <view class="card">
+    <view class="section-head" style="margin-bottom: 12rpx;">
+      <view class="section-title">数据备份与同步</view>
+      <view class="muted" style="font-size: 22rpx;">纯本地存储，建议定期复制备份</view>
+    </view>
+    <view class="chip-row">
+      <view class="btn-ghost" bindtap="exportCurrentJson">复制当前赛事 JSON</view>
+      <view class="btn-ghost" bindtap="toggleImportBox">{{showImportBox ? '收起导入框' : '粘贴导入赛事 JSON'}}</view>
+    </view>
+    <block wx:if="{{showImportBox}}">
+      <textarea class="field-textarea" style="margin-top: 14rpx;"
+                value="{{importJsonText}}"
+                placeholder="在此粘贴导出的赛事 JSON 内容"
+                bindinput="onImportInput" />
+      <view class="err-text" wx:if="{{importError}}">{{importError}}</view>
+      <view class="btn-primary" style="margin-top: 14rpx;" bindtap="submitImport">导入为新比赛并切换</view>
+    </block>
+  </view>
+</view>

@@ -5,6 +5,9 @@ miniprogram/miniprogram_npm/
 # 微信开发者工具本地私有配置
 project.private.config.json
 
+# 微信代码上传私钥（严禁入库）
+*.key
+
 # 系统 / 编辑器
 .DS_Store
 Thumbs.db

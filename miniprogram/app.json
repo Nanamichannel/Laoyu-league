@@ -3,8 +3,11 @@
     "pages/index/index",
     "pages/ranking/ranking",
     "pages/schedule/schedule",
+    "pages/mine/mine",
     "pages/team/team",
-    "pages/player/player"
+    "pages/player/player",
+    "pages/tournaments/tournaments",
+    "pages/match-entry/match-entry"
   ],
   "window": {
     "navigationBarBackgroundColor": "#0B3D2E",
@@ -30,6 +33,10 @@
       {
         "pagePath": "pages/schedule/schedule",
         "text": "赛程"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
       }
     ]
   },

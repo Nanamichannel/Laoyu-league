@@ -1,0 +1,217 @@
+var stats = require('../../utils/stats.js');
+var auth = require('../../utils/auth.js');
+
+Page({
+  data: {
+    inputId: '',
+    errorMsg: '',
+    suggestions: [],
+    teams: [],
+    selectedTeamId: '',
+    selectedTeamMembers: [],
+    currentPlayer: null,
+    myTeam: null,
+    myNextMatch: null,
+    upcomingMatches: [],
+    showMoreUpcoming: false,
+    expandedHalf: 0
+  },
+
+  onLoad: function () {
+    this.loadState();
+  },
+
+  onShow: function () {
+    this.loadState();
+  },
+
+  loadState: function () {
+    var s = stats.build();
+    var player = auth.getCurrentPlayer();
+    var myTeam = player ? stats.getTeam(player.team) : null;
+    var upcoming = myTeam ? stats.getUpcomingMatchesForTeam(myTeam.id) : [];
+    var myNextMatch = upcoming.length ? upcoming[0] : null;
+    var defaultTeamId = this.data.selectedTeamId || (s.teams.length ? s.teams[0].id : '');
+    var defaultMembers = this.getTeamMembers(defaultTeamId);
+
+    this.setData({
+      teams: s.teams,
+      selectedTeamId: defaultTeamId,
+      selectedTeamMembers: defaultMembers,
+      currentPlayer: player,
+      myTeam: myTeam,
+      myNextMatch: myNextMatch,
+      upcomingMatches: upcoming,
+      errorMsg: ''
+    });
+  },
+
+  getTeamMembers: function (teamId) {
+    var t = stats.getTeam(teamId);
+    return t ? t.members : [];
+  },
+
+  onInputId: function (e) {
+    var val = e.detail.value || '';
+    var trimmed = val.trim();
+    var suggestions = trimmed ? stats.searchPlayers(trimmed).slice(0, 8) : [];
+    this.setData({
+      inputId: val,
+      suggestions: suggestions,
+      errorMsg: ''
+    });
+  },
+
+  clearInput: function () {
+    this.setData({
+      inputId: '',
+      suggestions: [],
+      errorMsg: ''
+    });
+  },
+
+  submitLogin: function () {
+    var res = auth.loginById(this.data.inputId);
+    if (!res.ok) {
+      this.setData({ errorMsg: res.message });
+      return;
+    }
+    this.setData({
+      inputId: '',
+      suggestions: [],
+      errorMsg: '',
+      expandedHalf: 0,
+      showMoreUpcoming: false
+    });
+    this.loadState();
+    wx.showToast({
+      title: '已登录：' + res.player.name,
+      icon: 'success'
+    });
+  },
+
+  quickLogin: function (e) {
+    var name = e.currentTarget.dataset.name;
+    if (!name) return;
+    var res = auth.loginById(name);
+    if (res.ok) {
+      this.setData({
+        inputId: '',
+        suggestions: [],
+        errorMsg: '',
+        expandedHalf: 0,
+        showMoreUpcoming: false
+      });
+      this.loadState();
+      wx.showToast({
+        title: '已登录：' + res.player.name,
+        icon: 'success'
+      });
+    }
+  },
+
+  selectTeamGroup: function (e) {
+    var tid = e.currentTarget.dataset.id;
+    this.setData({
+      selectedTeamId: tid,
+      selectedTeamMembers: this.getTeamMembers(tid)
+    });
+  },
+
+  switchAccount: function () {
+    auth.logout();
+    this.setData({
+      inputId: '',
+      suggestions: [],
+      errorMsg: '',
+      currentPlayer: null,
+      myTeam: null,
+      myNextMatch: null,
+      upcomingMatches: [],
+      showMoreUpcoming: false,
+      expandedHalf: 0
+    });
+  },
+
+  copyMyStats: function () {
+    if (!this.data.currentPlayer) return;
+    var text = stats.buildPlayerShareText(this.data.currentPlayer.name);
+    wx.setClipboardData({
+      data: text,
+      success: function () {
+        wx.showToast({
+          title: '战绩已复制',
+          icon: 'success'
+        });
+      }
+    });
+  },
+
+  toggleUpcoming: function () {
+    this.setData({
+      showMoreUpcoming: !this.data.showMoreUpcoming
+    });
+  },
+
+  toggleHalfExpand: function (e) {
+    var half = Number(e.currentTarget.dataset.half);
+    this.setData({
+      expandedHalf: this.data.expandedHalf === half ? 0 : half
+    });
+  },
+
+  goMyTeamSchedule: function () {
+    var app = getApp();
+    if (app && app.globalData) app.globalData.scheduleFilterIntent = 'myteam';
+    wx.switchTab({
+      url: '/pages/schedule/schedule'
+    });
+  },
+
+  goTeam: function (e) {
+    var id = e.currentTarget.dataset.id;
+    if (!id) return;
+    wx.navigateTo({
+      url: '/pages/team/team?id=' + encodeURIComponent(id)
+    });
+  },
+
+  goPlayer: function (e) {
+    var name = e.currentTarget.dataset.name;
+    if (!name) return;
+    wx.navigateTo({
+      url: '/pages/player/player?name=' + encodeURIComponent(name)
+    });
+  },
+
+  showNote: function (e) {
+    var note = e.currentTarget.dataset.note;
+    if (!note) return;
+    wx.showModal({
+      title: '赛况说明',
+      content: note,
+      showCancel: false,
+      confirmText: '知道了'
+    });
+  },
+
+  onShareAppMessage: function () {
+    var p = this.data.currentPlayer;
+    if (p) {
+      return {
+        title: p.name + '（' + p.teamName + '）总分 ' + p.totalText + ' PT · L.LEAGUE',
+        path: '/pages/player/player?name=' + encodeURIComponent(p.name)
+      };
+    }
+    return {
+      title: 'L.LEAGUE 选手登录与战绩中心',
+      path: '/pages/mine/mine'
+    };
+  },
+
+  onShareTimeline: function () {
+    return {
+      title: 'L.LEAGUE 选手战绩中心'
+    };
+  }
+});

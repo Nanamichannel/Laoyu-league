@@ -1,0 +1,62 @@
+.seg-wrap {
+  display: flex;
+  background: #E4EBE7;
+  border-radius: 18rpx;
+  padding: 6rpx;
+  margin-bottom: 20rpx;
+}
+
+.seg-btn {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5C6964;
+}
+
+.seg-active {
+  background: #FFFFFF;
+  color: #0B3D2E;
+  box-shadow: 0 2rpx 8rpx rgba(11, 61, 46, 0.08);
+}
+
+.cutline {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin: 14rpx 0;
+}
+
+.cutline-line {
+  flex: 1;
+  height: 2rpx;
+  border-top: 2rpx dashed #C9D8D0;
+}
+
+.cutline-text {
+  font-size: 22rpx;
+  color: #0B6E4F;
+  font-weight: 600;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #F4F7F5;
+  border-radius: 14rpx;
+  padding: 0 20rpx;
+  height: 76rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+}
+
+.clear-btn {
+  font-size: 24rpx;
+  color: #8A9490;
+  padding-left: 14rpx;
+}

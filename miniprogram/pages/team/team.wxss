@@ -1,0 +1,50 @@
+.team-hero-kpi {
+  display: flex;
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.16);
+}
+
+.team-kpi-item {
+  flex: 1;
+  text-align: center;
+}
+
+.team-kpi-val {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.team-kpi-lbl {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.next-date {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #16211D;
+}
+
+.upcoming-list {
+  margin-top: 14rpx;
+  border-top: 1rpx solid #EDF1EE;
+  padding-top: 8rpx;
+}
+
+.upcoming-item {
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #EDF1EE;
+}
+
+.upcoming-item:last-child {
+  border-bottom: none;
+}
+
+.upcoming-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 24rpx;
+}
