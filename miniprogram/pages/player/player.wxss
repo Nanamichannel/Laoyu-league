@@ -73,6 +73,15 @@
   flex-shrink: 0;
 }
 
+.player-avatar {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
 .hero-title-row {
   display: flex;
   align-items: center;

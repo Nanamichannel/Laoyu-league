@@ -1,10 +1,12 @@
 var stats = require('../../utils/stats.js');
 var auth = require('../../utils/auth.js');
 var thunder = require('../../utils/thunder.js');
+var avatar = require('../../utils/avatar.js');
 
 Page({
   data: {
     player: null,
+    avatarUrl: '',
     isCurrentLogin: false,
     expandedHalf: 0,
     thunderTheme: false,
@@ -65,9 +67,23 @@ Page({
 
     this.setData({
       player: p,
+      avatarUrl: avatar.urlOf(p.name),
       isCurrentLogin: currentName === p.name,
       thunderTheme: isInitial ? hitThunder : (this.data.thunderTheme && currentName.toLowerCase() !== 'zjpolaris')
     });
+
+    // 远程模式：后台刷新一次头像映射，拿到就更新（失败静默）
+    if (avatar.remoteEnabled()) {
+      var that = this;
+      var targetName = p.name;
+      avatar.refresh(function (res) {
+        if (!res.ok) return;
+        var url = avatar.urlOf(targetName);
+        if (url !== that.data.avatarUrl) {
+          that.setData({ avatarUrl: url });
+        }
+      });
+    }
 
     if (isInitial && hitThunder) {
       this.triggerThunderShow();

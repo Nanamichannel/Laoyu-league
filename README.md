@@ -22,6 +22,7 @@
 ```
 miniprogram/
   app.js / app.json / app.wxss / sitemap.json
+  config.js                  头像服务地址与上传口令（留空=仅本机）
   data/league.js             内置赛事数据（由 tools/gen-data.js 生成，勿手改）
   utils/stats.js             统计引擎（聚合、排名、顺位）
   utils/leagueStore.js       多赛事存储（内置 + 自定义）
@@ -81,4 +82,20 @@ node tools/verify.js
 
 ## 已知限制
 
-- 登录与头像都是**本机本地存储**（`wx.setStorageSync` + 用户目录文件），换设备/清缓存会丢失，其他用户看不到你的头像。要跨设备共享需接云开发存储或自建后端。
+- 选手 ID 登录态是**本机存储**（`wx.setStorageSync`），换设备需要重新输入一次 ID。
+- 头像有两种模式，由 [miniprogram/config.js](miniprogram/config.js) 的 `API_BASE` 决定：
+  - **留空（默认）**：只存在本机，换设备/清缓存会丢，别人看不到；
+  - **填了服务器地址**：上传到自己的服务器，全联赛可见、跨设备同步，见 [server/README.md](server/README.md)。
+- 若配置了头像服务，上线前必须在微信后台《用户隐私保护指引》里声明「头像」并说明上传至自有服务器。
+
+## 头像服务（可选）
+
+`server/` 是一个零依赖 Node.js 服务，部署在你自己的服务器上，处理上传与展示：
+
+```bash
+node tools/test-avatar-api.js      # 服务端测试
+node tools/test-avatar-client.js   # 端到端测试（小程序代码 + 真实服务）
+```
+
+部署要求：HTTPS + 已备案域名 + 小程序后台配置 `request`/`uploadFile` 白名单。详见 [server/README.md](server/README.md)。
+

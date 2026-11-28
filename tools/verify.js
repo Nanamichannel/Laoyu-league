@@ -159,13 +159,16 @@ function run() {
   auth.logout();
   assert.strictEqual(auth.getCurrentPlayerName(), '', 'Logout should clear current player');
 
-  // 5.5) 头像上传：按选手名保存、读取、移除
+  // 5.5) 头像：本地模式（未配置服务时）保存、读取、移除
   const avatar = require(path.join(MP_DIR, 'utils/avatar.js'));
-  assert.strictEqual(avatar.get('知弦'), '', 'Avatar should be empty before upload');
+  const mpConfig = require(path.join(MP_DIR, 'config.js'));
+  assert.strictEqual(typeof mpConfig.API_BASE, 'string', 'config.js 必须导出 API_BASE');
+  assert.strictEqual(avatar.remoteEnabled(), false, '默认未配置服务，应为本地模式');
+  assert.strictEqual(avatar.urlOf('知弦'), '', 'Avatar should be empty before upload');
   let savedAvatar = null;
-  avatar.save('知弦', '/tmp/wxfile/avatar.png', (res) => { savedAvatar = res; });
+  avatar.update('知弦', '/tmp/wxfile/avatar.png', (res) => { savedAvatar = res; });
   assert(savedAvatar && savedAvatar.ok, 'Saving avatar should succeed');
-  assert.strictEqual(avatar.get('知弦'), savedAvatar.path, 'Saved avatar should be readable');
+  assert.strictEqual(avatar.get('知弦'), savedAvatar.url, 'Saved avatar should be readable');
   assert.strictEqual(avatar.initialOf('知弦'), '知', 'Initial should be first char');
   assert.strictEqual(avatar.initialOf('miomio'), 'M', 'Initial should upper-case latin names');
   avatar.clear('知弦');
@@ -174,6 +177,13 @@ function run() {
   assert(mineWxml.includes('open-type="chooseAvatar"'), 'mine.wxml must expose chooseAvatar button');
   const mineJs = fs.readFileSync(path.join(MP_DIR, 'pages/mine/mine.js'), 'utf8');
   assert(mineJs.includes('onChooseAvatar'), 'mine.js must implement onChooseAvatar');
+  const playerWxml = fs.readFileSync(path.join(MP_DIR, 'pages/player/player.wxml'), 'utf8');
+  assert(playerWxml.includes('player-avatar'), 'player.wxml must render remote avatar');
+
+  // 5.6) 头像服务端：文件存在且语法正确
+  const serverEntry = path.join(ROOT, 'server/index.js');
+  assert(fs.existsSync(serverEntry), 'Missing server/index.js');
+  execFileSync(process.execPath, ['--check', serverEntry], { stdio: 'pipe' });
 
   // 6) 日期解析校验
   assert.strictEqual(fmt.diffDays('2026-11-28', '2026-11-29'), 1);

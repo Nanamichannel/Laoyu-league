@@ -18,6 +18,10 @@
                src="{{polarisAvatar}}"
                mode="aspectFill"
                bindtap="flipPolarisAvatar" />
+        <image wx:elif="{{avatarUrl}}"
+               class="player-avatar"
+               src="{{avatarUrl}}"
+               mode="aspectFill" />
         <view style="min-width: 0; flex: 1;">
           <view class="hero-title-row">
             <view class="hero-title">{{player.name}}</view>

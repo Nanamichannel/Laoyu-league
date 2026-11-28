@@ -26,6 +26,23 @@ Page({
 
   onShow: function () {
     this.loadState();
+    this.refreshRemoteAvatar();
+  },
+
+  // 远程模式：每次进页面拉一次最新头像映射，别的设备换了头像这里也能同步
+  refreshRemoteAvatar: function () {
+    if (!avatar.remoteEnabled()) return;
+    var player = this.data.currentPlayer;
+    if (!player) return;
+    var that = this;
+    var name = player.name;
+    avatar.refresh(function (res) {
+      if (!res.ok) return;
+      var url = avatar.urlOf(name);
+      if (url !== that.data.avatarUrl) {
+        that.setData({ avatarUrl: url });
+      }
+    });
   },
 
   loadState: function () {
@@ -42,7 +59,7 @@ Page({
       selectedTeamId: defaultTeamId,
       selectedTeamMembers: defaultMembers,
       currentPlayer: player,
-      avatarUrl: player ? avatar.get(player.name) : '',
+      avatarUrl: player ? avatar.urlOf(player.name) : '',
       avatarInitial: player ? avatar.initialOf(player.name) : '',
       myTeam: myTeam,
       myNextMatch: myNextMatch,
@@ -214,13 +231,13 @@ Page({
 
     var that = this;
     wx.showLoading({ title: '保存中', mask: true });
-    avatar.save(player.name, tempFilePath, function (res) {
+    avatar.update(player.name, tempFilePath, function (res) {
       wx.hideLoading();
       if (!res.ok) {
         wx.showToast({ title: res.message || '保存失败', icon: 'none' });
         return;
       }
-      that.setData({ avatarUrl: res.path });
+      that.setData({ avatarUrl: res.url });
       wx.showToast({ title: '头像已更新', icon: 'success' });
     });
   },

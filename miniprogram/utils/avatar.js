@@ -1,7 +1,16 @@
-// 头像：按选手名保存到本地文件系统，仅在当前设备可见（无后端）。
-// 后续接入云存储时，只需把 get / save 换成云文件 API，页面不用改。
+// 头像：两种存储模式
+//   1) 远程模式（config.API_BASE 非空）：上传到自己的服务器，全联赛可见、跨设备同步
+//   2) 本地模式（默认）：存到 USER_DATA_PATH，仅当前设备可见
+var config = require('../config.js');
+
 var MAP_KEY = 'laoyu_avatar_map_v1';
+var CACHE_KEY = 'laoyu_avatar_remote_cache_v1';
 var DIR_NAME = 'avatars';
+
+// 远程头像映射缓存：{ 选手名: 'https://.../avatars/xxx.jpg' }
+var remoteMap = loadRemoteCache();
+var remoteAt = 0;
+var remoteFetching = false;
 
 function getFs() {
   return wx.getFileSystemManager();
@@ -27,6 +36,21 @@ function readMap() {
 function writeMap(m) {
   try {
     wx.setStorageSync(MAP_KEY, m);
+  } catch (e) {}
+}
+
+function loadRemoteCache() {
+  try {
+    var m = wx.getStorageSync(CACHE_KEY);
+    return m && typeof m === 'object' ? m : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveRemoteCache() {
+  try {
+    wx.setStorageSync(CACHE_KEY, remoteMap);
   } catch (e) {}
 }
 
@@ -58,7 +82,109 @@ function initialOf(name) {
   return s.slice(0, 1).toUpperCase();
 }
 
-// 读取某选手的头像本地路径；文件已被清理时返回空串
+function remoteEnabled() {
+  return !!(config.API_BASE && String(config.API_BASE).indexOf('http') === 0);
+}
+
+function baseUrl() {
+  return String(config.API_BASE || '').replace(/\/+$/, '');
+}
+
+// ---------- 远程 ----------
+
+// 拉取全联赛头像映射，失败时保留旧缓存
+function refresh(cb) {
+  cb = cb || function () {};
+  if (!remoteEnabled()) {
+    cb({ ok: false, message: '未配置头像服务' });
+    return;
+  }
+  if (remoteFetching) {
+    cb({ ok: false, message: '刷新中' });
+    return;
+  }
+  remoteFetching = true;
+  wx.request({
+    url: baseUrl() + '/api/avatars',
+    method: 'GET',
+    timeout: 8000,
+    success: function (res) {
+      remoteFetching = false;
+      var data = res && res.data;
+      if (res.statusCode === 200 && data && data.avatars && typeof data.avatars === 'object') {
+        remoteMap = data.avatars;
+        remoteAt = Date.now();
+        saveRemoteCache();
+        cb({ ok: true, avatars: remoteMap });
+      } else {
+        cb({ ok: false, message: '返回格式异常' });
+      }
+    },
+    fail: function (err) {
+      remoteFetching = false;
+      cb({ ok: false, message: (err && err.errMsg) || '网络异常' });
+    }
+  });
+}
+
+function remoteUrlOf(name) {
+  if (!name) return '';
+  return remoteMap[name] || '';
+}
+
+function uploadRemote(name, tempFilePath, cb) {
+  wx.compressImage({
+    src: tempFilePath,
+    quality: 60,
+    success: function (res) {
+      sendToServer(name, res.tempFilePath || tempFilePath, cb);
+    },
+    fail: function () {
+      // 压缩失败（例如 png）就直接传原图
+      sendToServer(name, tempFilePath, cb);
+    }
+  });
+}
+
+function sendToServer(name, filePath, cb) {
+  getFs().readFile({
+    filePath: filePath,
+    encoding: 'base64',
+    success: function (res) {
+      wx.request({
+        url: baseUrl() + '/api/avatar',
+        method: 'POST',
+        timeout: 15000,
+        header: { 'content-type': 'application/json' },
+        data: {
+          name: name,
+          token: config.UPLOAD_TOKEN || '',
+          ext: extOf(filePath),
+          image: res.data
+        },
+        success: function (resp) {
+          var d = resp && resp.data;
+          if (resp.statusCode === 200 && d && d.ok && d.url) {
+            remoteMap[name] = d.url;
+            saveRemoteCache();
+            cb({ ok: true, url: d.url });
+          } else {
+            cb({ ok: false, message: (d && d.message) || '上传失败' });
+          }
+        },
+        fail: function (err) {
+          cb({ ok: false, message: (err && err.errMsg) || '上传失败' });
+        }
+      });
+    },
+    fail: function (err) {
+      cb({ ok: false, message: (err && err.errMsg) || '读取图片失败' });
+    }
+  });
+}
+
+// ---------- 本地 ----------
+
 function get(name) {
   if (!name) return '';
   var p = readMap()[name] || '';
@@ -73,26 +199,14 @@ function remember(name, path) {
   if (old && old !== path) removeFile(old);
 }
 
-// 保存头像：tempFilePath 来自 <button open-type="chooseAvatar">
-function save(name, tempFilePath, cb) {
-  cb = cb || function () {};
-  if (!name) {
-    cb({ ok: false, message: '请先登录选手 ID' });
-    return;
-  }
-  if (!tempFilePath) {
-    cb({ ok: false, message: '没有拿到图片' });
-    return;
-  }
-
+function saveLocal(name, tempFilePath, cb) {
   var root = getRoot();
   if (!root) {
-    // 兜底：老版本基础库没有 USER_DATA_PATH，用 wx.saveFile
     wx.saveFile({
       tempFilePath: tempFilePath,
       success: function (res) {
         remember(name, res.savedFilePath);
-        cb({ ok: true, path: res.savedFilePath });
+        cb({ ok: true, url: res.savedFilePath });
       },
       fail: function (err) {
         cb({ ok: false, message: (err && err.errMsg) || '保存失败' });
@@ -112,12 +226,42 @@ function save(name, tempFilePath, cb) {
     filePath: target,
     success: function () {
       remember(name, target);
-      cb({ ok: true, path: target });
+      cb({ ok: true, url: target });
     },
     fail: function (err) {
       cb({ ok: false, message: (err && err.errMsg) || '保存失败' });
     }
   });
+}
+
+// ---------- 对外统一入口 ----------
+
+// 显示用 URL：远程优先，回落本地
+function urlOf(name) {
+  if (!name) return '';
+  if (remoteEnabled()) {
+    var r = remoteUrlOf(name);
+    if (r) return r;
+  }
+  return get(name);
+}
+
+// 上传/更新头像：自动选择远程或本地
+function update(name, tempFilePath, cb) {
+  cb = cb || function () {};
+  if (!name) {
+    cb({ ok: false, message: '请先登录选手 ID' });
+    return;
+  }
+  if (!tempFilePath) {
+    cb({ ok: false, message: '没有拿到图片' });
+    return;
+  }
+  if (remoteEnabled()) {
+    uploadRemote(name, tempFilePath, cb);
+  } else {
+    saveLocal(name, tempFilePath, cb);
+  }
 }
 
 function clear(name) {
@@ -127,12 +271,21 @@ function clear(name) {
   if (old) removeFile(old);
   delete m[name];
   writeMap(m);
+  if (remoteMap[name]) {
+    delete remoteMap[name];
+    saveRemoteCache();
+  }
 }
 
 module.exports = {
   MAP_KEY: MAP_KEY,
+  CACHE_KEY: CACHE_KEY,
+  remoteEnabled: remoteEnabled,
+  refresh: refresh,
+  urlOf: urlOf,
   get: get,
-  save: save,
+  update: update,
+  save: update,
   clear: clear,
   initialOf: initialOf
 };
