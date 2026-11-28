@@ -93,7 +93,8 @@ function computeStatsForTournament(tObj) {
         encodedName: encodeURIComponent(rr.player),
         team: rr.team,
         teamName: teamMap[rr.team] || rr.team,
-        rank: j + 1,
+        // 优先采用录入顺位（支持并列，例如两人同为 3 位）；未录入时按 pt 降序推导
+        rank: (rr.rank && rr.rank >= 1) ? rr.rank : j + 1,
         pt: ptVal,
         ptText: fmt.fmtPt(ptVal),
         up: ptVal >= 0

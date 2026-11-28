@@ -14,6 +14,8 @@ const records = raw.records.map(r => ({
   team: r.team,
   player: r.player,
   pt: Math.round(r.pt * 10) / 10,
+  // rank：原始录入的顺位（允许并列，例如两人同为 3 位）；缺失时由前端按 pt 降序推导
+  rank: r.rank || 0,
   stage: r.stage || 'regular'
 })).sort((a, b) => a.half - b.half || a.date.localeCompare(b.date) || b.pt - a.pt);
 

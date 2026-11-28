@@ -1,5 +1,6 @@
 var stats = require('../../utils/stats.js');
 var auth = require('../../utils/auth.js');
+var avatar = require('../../utils/avatar.js');
 
 Page({
   data: {
@@ -10,6 +11,8 @@ Page({
     selectedTeamId: '',
     selectedTeamMembers: [],
     currentPlayer: null,
+    avatarUrl: '',
+    avatarInitial: '',
     myTeam: null,
     myNextMatch: null,
     upcomingMatches: [],
@@ -39,6 +42,8 @@ Page({
       selectedTeamId: defaultTeamId,
       selectedTeamMembers: defaultMembers,
       currentPlayer: player,
+      avatarUrl: player ? avatar.get(player.name) : '',
+      avatarInitial: player ? avatar.initialOf(player.name) : '',
       myTeam: myTeam,
       myNextMatch: myNextMatch,
       upcomingMatches: upcoming,
@@ -125,6 +130,8 @@ Page({
       suggestions: [],
       errorMsg: '',
       currentPlayer: null,
+      avatarUrl: '',
+      avatarInitial: '',
       myTeam: null,
       myNextMatch: null,
       upcomingMatches: [],
@@ -192,6 +199,45 @@ Page({
       content: note,
       showCancel: false,
       confirmText: '知道了'
+    });
+  },
+
+  // 上传头像：button open-type="chooseAvatar" 回传临时路径，落到本地文件系统
+  onChooseAvatar: function (e) {
+    var player = this.data.currentPlayer;
+    if (!player) {
+      wx.showToast({ title: '请先登录选手 ID', icon: 'none' });
+      return;
+    }
+    var tempFilePath = e.detail && e.detail.avatarUrl;
+    if (!tempFilePath) return;
+
+    var that = this;
+    wx.showLoading({ title: '保存中', mask: true });
+    avatar.save(player.name, tempFilePath, function (res) {
+      wx.hideLoading();
+      if (!res.ok) {
+        wx.showToast({ title: res.message || '保存失败', icon: 'none' });
+        return;
+      }
+      that.setData({ avatarUrl: res.path });
+      wx.showToast({ title: '头像已更新', icon: 'success' });
+    });
+  },
+
+  // 长按头像：移除
+  onAvatarLongPress: function () {
+    var player = this.data.currentPlayer;
+    if (!player || !this.data.avatarUrl) return;
+    var that = this;
+    wx.showActionSheet({
+      itemList: ['移除头像'],
+      success: function (res) {
+        if (res.tapIndex !== 0) return;
+        avatar.clear(player.name);
+        that.setData({ avatarUrl: '' });
+        wx.showToast({ title: '已移除', icon: 'success' });
+      }
     });
   },
 

@@ -6,12 +6,30 @@ const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const MP_DIR = path.join(ROOT, 'miniprogram');
 
-// 为 auth.js 提供内存版 wx stub
+// 为 auth.js / avatar.js 提供内存版 wx stub
 const memStore = {};
+const memFiles = new Set();
+const savedFiles = [];
 global.wx = {
   getStorageSync: (k) => (Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : ''),
   setStorageSync: (k, v) => { memStore[k] = v; },
-  removeStorageSync: (k) => { delete memStore[k]; }
+  removeStorageSync: (k) => { delete memStore[k]; },
+  env: { USER_DATA_PATH: '/tmp/wxdata' },
+  getFileSystemManager: () => ({
+    mkdirSync: () => {},
+    accessSync: (p) => {
+      if (!memFiles.has(p)) throw new Error('no such file: ' + p);
+    },
+    saveFile: (opts) => {
+      memFiles.add(opts.filePath);
+      opts.success && opts.success({ savedFilePath: opts.filePath });
+    },
+    unlinkSync: (p) => { memFiles.delete(p); }
+  }),
+  saveFile: (opts) => {
+    savedFiles.push(opts.tempFilePath);
+    opts.success && opts.success({ savedFilePath: '/tmp/wxdata/saved/' + savedFiles.length + '.png' });
+  }
 };
 global.getApp = () => ({ globalData: { currentPlayerName: '' } });
 
@@ -77,7 +95,7 @@ function run() {
   assert.strictEqual(bench.players.length, 36, 'Benchmark players count should be 36');
 
   const s = stats.build();
-  assert.strictEqual(s.progress.done, 26, 'progress.done should be 26');
+  assert.strictEqual(s.progress.done, 62, 'progress.done should be 62');
   assert.strictEqual(s.progress.total, 84, 'progress.total should be 84');
   assert.strictEqual(s.teams.length, 8, 'teams count should be 8');
   assert.strictEqual(s.players.length, 36, 'players count should be 36');
@@ -141,6 +159,22 @@ function run() {
   auth.logout();
   assert.strictEqual(auth.getCurrentPlayerName(), '', 'Logout should clear current player');
 
+  // 5.5) 头像上传：按选手名保存、读取、移除
+  const avatar = require(path.join(MP_DIR, 'utils/avatar.js'));
+  assert.strictEqual(avatar.get('知弦'), '', 'Avatar should be empty before upload');
+  let savedAvatar = null;
+  avatar.save('知弦', '/tmp/wxfile/avatar.png', (res) => { savedAvatar = res; });
+  assert(savedAvatar && savedAvatar.ok, 'Saving avatar should succeed');
+  assert.strictEqual(avatar.get('知弦'), savedAvatar.path, 'Saved avatar should be readable');
+  assert.strictEqual(avatar.initialOf('知弦'), '知', 'Initial should be first char');
+  assert.strictEqual(avatar.initialOf('miomio'), 'M', 'Initial should upper-case latin names');
+  avatar.clear('知弦');
+  assert.strictEqual(avatar.get('知弦'), '', 'Clearing avatar should remove it');
+  const mineWxml = fs.readFileSync(path.join(MP_DIR, 'pages/mine/mine.wxml'), 'utf8');
+  assert(mineWxml.includes('open-type="chooseAvatar"'), 'mine.wxml must expose chooseAvatar button');
+  const mineJs = fs.readFileSync(path.join(MP_DIR, 'pages/mine/mine.js'), 'utf8');
+  assert(mineJs.includes('onChooseAvatar'), 'mine.js must implement onChooseAvatar');
+
   // 6) 日期解析校验
   assert.strictEqual(fmt.diffDays('2026-11-28', '2026-11-29'), 1);
   assert.strictEqual(fmt.weekdayLabel('2026-11-28'), '周六');
@@ -163,10 +197,10 @@ function run() {
   // 6.8) 多赛事切换、新增与赛果录入校验
   assert.strictEqual(s.tournamentName, '捞鱼雀庄10月团队赛', 'Default tournament name mismatch');
 
-  // 在内置赛事录入第 27 半庄（赛程锁定队伍为 A/B/G/H）
+  // 在内置赛事录入第 63 半庄（赛程锁定队伍为 A/B/C/D）
   const wrongTeamRes = store.saveHalfResult(store.BUILTIN_ID, {
-    half: 27,
-    date: '2026-11-10',
+    half: 63,
+    date: '2026-11-28',
     stage: 'regular',
     entries: [
       { player: '知弦', team: 'E', pt: '40' },
@@ -177,24 +211,24 @@ function run() {
   });
   assert.strictEqual(wrongTeamRes.ok, false, 'Should reject player whose team is not in scheduled teams');
 
-  const okHalf27 = store.saveHalfResult(store.BUILTIN_ID, {
-    half: 27,
-    date: '2026-11-10',
+  const okHalf63 = store.saveHalfResult(store.BUILTIN_ID, {
+    half: 63,
+    date: '2026-11-28',
     stage: 'regular',
     entries: [
-      { player: '羊驼', team: '', pt: '42.5' },
+      { player: '飞鹰', team: '', pt: '42.5' },
       { player: 'miomio', team: '', pt: '12.5' },
-      { player: '十一', team: '', pt: '-15.0' },
-      { player: '月零', team: '', pt: '-40.0' }
+      { player: '阿森纳', team: '', pt: '-15.0' },
+      { player: 'neal', team: '', pt: '-40.0' }
     ]
   });
-  assert.strictEqual(okHalf27.ok, true, 'Valid half 27 entry should auto-match teams and save');
+  assert.strictEqual(okHalf63.ok, true, 'Valid half 63 entry should auto-match teams and save');
   stats.invalidateCache();
-  assert.strictEqual(stats.build().progress.done, 27, 'Progress done should become 27 after saving half 27');
+  assert.strictEqual(stats.build().progress.done, 63, 'Progress done should become 63 after saving half 63');
 
   store.resetBuiltInPatch();
   stats.invalidateCache();
-  assert.strictEqual(stats.build().progress.done, 26, 'Reset patch should restore 26 done halves');
+  assert.strictEqual(stats.build().progress.done, 62, 'Reset patch should restore 62 done halves');
 
   // 新建自定义比赛、添加赛程、录入赛果、导入导出与删除
   const created = store.createTournament({

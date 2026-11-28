@@ -61,7 +61,7 @@
       </view>
     </view>
 
-    <view class="privacy-tip">仅在本地保存你的选手 ID，用于快捷展示个人与队伍赛况，不收集手机号或任何隐私数据。</view>
+    <view class="privacy-tip">仅在本地保存你的选手 ID 与自选头像，用于快捷展示个人与队伍赛况，不收集手机号、位置或通讯录。</view>
   </block>
 
   <!-- 已登录：个人战绩 + 队伍成绩 + 下次比赛中心 -->
@@ -69,21 +69,34 @@
     <!-- 身份横幅 -->
     <view class="hero">
       <view class="hero-top">
-        <view>
-          <view class="hero-title">{{currentPlayer.name}}</view>
-          <view class="hero-sub" bindtap="goTeam" data-id="{{myTeam.id}}">
-            {{myTeam.name}}（队伍 #{{myTeam.rank}}）· 点击查看队情 ›
+        <view class="id-block">
+          <button class="avatar-btn"
+                  open-type="chooseAvatar"
+                  hover-class="none"
+                  bindchooseavatar="onChooseAvatar"
+                  bindlongpress="onAvatarLongPress">
+            <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill"></image>
+            <view wx:else class="avatar-ph">{{avatarInitial}}</view>
+            <view class="avatar-dot">＋</view>
+          </button>
+          <view class="id-text">
+            <view class="hero-title">{{currentPlayer.name}}</view>
+            <view class="hero-sub" bindtap="goTeam" data-id="{{myTeam.id}}">
+              {{myTeam.name}}（队伍 #{{myTeam.rank}}）· 点击查看队情 ›
+            </view>
+            <view class="avatar-hint" wx:if="{{!avatarUrl}}">点头像上传，长按可移除</view>
           </view>
-        </view>
-        <view class="hero-actions">
-          <view class="btn-ghost-dark" bindtap="copyMyStats">复制战绩</view>
-          <view class="btn-ghost-dark" bindtap="switchAccount">切换 ID</view>
         </view>
       </view>
 
       <view class="mine-hero-stats">
         <view class="mine-hero-total num">{{currentPlayer.totalText}} <text class="mine-pt-unit">PT</text></view>
         <view class="mine-hero-ranks">总榜 #{{currentPlayer.rank}} · 队内 #{{currentPlayer.teamRank}}/{{currentPlayer.teamSize}}</view>
+      </view>
+
+      <view class="hero-actions-row">
+        <view class="btn-ghost-dark" bindtap="copyMyStats">复制战绩</view>
+        <view class="btn-ghost-dark" bindtap="switchAccount">切换 ID</view>
       </view>
     </view>
 

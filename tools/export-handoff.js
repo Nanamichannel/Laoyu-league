@@ -3,27 +3,31 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const SRC = 'N:/Download/L.league_完整备份.json';
+const SRC = process.argv[2] || path.join(ROOT, 'data', 'league.backup.json');
 const raw = JSON.parse(fs.readFileSync(SRC, 'utf8'));
 
-// 1) 原始备份原样复制进工作区，避免依赖 N:\Download
+// 1) 原始备份原样复制进工作区（源即工作区备份时跳过）
 const dataDir = path.join(ROOT, 'data');
 fs.mkdirSync(dataDir, { recursive: true });
-fs.copyFileSync(SRC, path.join(dataDir, 'league.backup.json'));
+const backupPath = path.join(dataDir, 'league.backup.json');
+if (path.resolve(SRC) !== path.resolve(backupPath)) {
+  fs.copyFileSync(SRC, backupPath);
+}
 
 // 2) 清洗版（JSON，跨语言可用）
 const clean = {
   meta: {
     generatedAt: new Date().toISOString(),
-    source: 'L.league_完整备份.json',
+    source: path.basename(SRC),
     ptUnit: 'PT（每半庄四人增减合计为 0，违规扣分已计入）',
-    rankRule: '同一半庄内按 pt 降序为 1~4 位'
+    rankRule: '优先使用录入的 rank（允许并列）；缺失时按同一半庄内 pt 降序推导 1~4 位'
   },
   teams: raw.teams,
   players: raw.players,
   records: raw.records.map(r => ({
     date: r.date, half: r.half, stage: r.stage || 'regular',
-    team: r.team, player: r.player, pt: Math.round(r.pt * 10) / 10
+    team: r.team, player: r.player, pt: Math.round(r.pt * 10) / 10,
+    rank: r.rank || 0
   })),
   schedule: raw.schedule,
   previews: raw.previews || [],
@@ -45,7 +49,8 @@ halfNums.forEach(h => {
   byHalf[h].slice().sort((a, b) => b.pt - a.pt).forEach((r, i) => {
     const p = pMap[r.player];
     if (!p) return;
-    p.total += r.pt; p.n++; p.r[i]++;
+    const rank = (r.rank && r.rank >= 1) ? r.rank : i + 1; // 采用录入顺位，支持并列
+    p.total += r.pt; p.n++; p.r[rank - 1]++;
   });
 });
 const players = Object.values(pMap).filter(p => p.n).map(p => {
@@ -71,6 +76,7 @@ checks.push(['半庄内队伍是否唯一', halfNums.every(h => new Set(byHalf[h
 checks.push(['半庄 pt 合计非零的半庄', halfNums.filter(h => Math.abs(byHalf[h].reduce((s, r) => s + r.pt, 0)) > 0.05).map(h => h + '(' + byHalf[h].reduce((s, r) => s + r.pt, 0).toFixed(1) + ')').join(' ')]);
 checks.push(['记录数', clean.records.length]);
 checks.push(['赛程天数/总半庄', clean.schedule.length + ' / ' + clean.schedule.reduce((s, x) => s + x.halves.length, 0)]);
+checks.push(['存在并列顺位的半庄', halfNums.filter(h => new Set(byHalf[h].map(r => r.rank).filter(Boolean)).size < byHalf[h].length).join(' ') || '无']);
 
 const lines = [];
 lines.push('# 对账基准（由 tools/export-handoff.js 生成，勿手改）', '');
@@ -80,7 +86,7 @@ lines.push('', '## 队伍榜（按总 PT）', '', '| # | 队伍 | 总分 | 半�
 teams.forEach((t, i) => lines.push(`| ${i + 1} | ${t.name} (${t.id}) | ${t.total.toFixed(1)} | ${t.n} | ${t.avg.toFixed(1)} | ${t.members} |`));
 lines.push('', '## 选手榜（前 20）', '', '| # | 选手 | 队伍 | 总分 | 半庄 | 场均 | 一位 | 一位率 |', '|---|---|---|---|---|---|---|---|');
 players.slice(0, 20).forEach((p, i) => lines.push(`| ${i + 1} | ${p.name} | ${teamName[p.team]} | ${p.total.toFixed(1)} | ${p.n} | ${p.avg.toFixed(1)} | ${p.first} | ${p.firstRate}% |`));
-lines.push('', '## 全量选手（36 人）', '', '| 选手 | 队伍 | 总分 | 半庄 | 场均 | 顺位 1/2/3/4 |', '|---|---|---|---|---|---|');
+lines.push('', '## 全量选手（' + players.length + ' 人）', '', '| 选手 | 队伍 | 总分 | 半庄 | 场均 | 顺位 1/2/3/4 |', '|---|---|---|---|---|---|');
 players.forEach(p => lines.push(`| ${p.name} | ${teamName[p.team]} | ${p.total.toFixed(1)} | ${p.n} | ${p.avg.toFixed(1)} | ${p.r.join('/')} |`));
 
 const docsDir = path.join(ROOT, 'docs');

@@ -14,3 +14,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# 临时导出（xlsx 转 JSON 等排查用）
+tmp/
