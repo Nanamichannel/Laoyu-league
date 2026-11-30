@@ -31,6 +31,7 @@
                bindinput="onPasswordInput"
                bindconfirm="submitLogin" />
       </view>
+      <view class="pwd-hint" wx:if="{{needPassword && pwdHint}}">{{pwdHint}}</view>
 
       <view class="err-text" wx:if="{{errorMsg}}">{{errorMsg}}</view>
 

@@ -151,12 +151,14 @@ function run() {
   assert.strictEqual(failRes.ok, false, 'Invalid player should fail login');
 
   // 普通账号：不需要密码，也没有管理权限
+  memStore['laoyu_device_bound_v1'] = '';
   const exactRes = auth.loginById('十一');
   assert.strictEqual(exactRes.ok, true, 'Exact login should succeed');
   assert.strictEqual(auth.getCurrentPlayerName(), '十一');
   assert.strictEqual(auth.isAdmin(), false, 'Normal player must not be admin');
   auth.logout();
 
+  memStore['laoyu_device_bound_v1'] = '';
   const ciRes = auth.loginById('  MIOMIO ');
   assert.strictEqual(ciRes.ok, true, 'Case-insensitive login should succeed');
   assert.strictEqual(ciRes.player.name, 'miomio');
@@ -204,6 +206,30 @@ function run() {
   auth.logout();
   memStore['laoyu_player_by_tid_v1'] = {};
   memStore['laoyu_current_player_v1'] = '';
+
+  // 5.45) 换账号：本机绑定后，换绑其他 ID 需要管理员密码
+  memStore['laoyu_device_bound_v1'] = '';
+  assert.strictEqual(auth.loginById('十一').ok, true, '首次登录应免密');
+  assert.strictEqual(auth.getBoundName(), '十一', '登录成功后应绑定本机');
+  auth.logout();
+  assert.strictEqual(auth.getBoundName(), '十一', '退出登录不清除本机绑定');
+
+  const switchNoPw = auth.loginById('miomio');
+  assert.strictEqual(switchNoPw.ok, false, '换账号必须输密码');
+  assert.strictEqual(switchNoPw.switching, true, '应标记为切换账号');
+  assert.strictEqual(auth.getCurrentPlayerName(), '', '换账号失败不应登录');
+
+  const switchBad = auth.loginById('miomio', 'nope');
+  assert.strictEqual(switchBad.ok, false, '换账号密码错误应失败');
+
+  const switchOk = auth.loginById('miomio', 'laoyu123');
+  assert.strictEqual(switchOk.ok, true, '管理员密码可用于换账号');
+  assert.strictEqual(auth.getBoundName(), 'miomio', '换绑后本机绑定应更新');
+  auth.logout();
+
+  assert.strictEqual(auth.loginById('miomio').ok, true, '同账号重登免密');
+  auth.logout();
+  memStore['laoyu_device_bound_v1'] = '';
 
   // 口令以 sha256 存在代码里，仓库中不出现明文
   const hashMod = require(path.join(MP_DIR, 'utils/hash.js'));

@@ -90,6 +90,12 @@
   margin-top: 14rpx;
 }
 
+.pwd-hint {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8A9490;
+}
+
 .title-row {
   display: flex;
   align-items: center;

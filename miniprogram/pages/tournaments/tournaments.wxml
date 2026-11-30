@@ -36,12 +36,6 @@
     </view>
   </view>
 
-  <!-- 非管理员提示 -->
-  <view class="card" wx:if="{{!isAdmin}}">
-    <view class="section-title">只读模式</view>
-    <view class="muted" style="margin-top: 10rpx;">录入赛果、增删赛事仅限管理员账号（伊吹萃香、知弦）。请到「我的」页用管理员密码登录后重试。</view>
-  </view>
-
   <!-- 添加其他比赛（仅管理员） -->
   <view class="card" wx:if="{{isAdmin}}">
     <view class="section-head" bindtap="toggleAddForm" style="margin-bottom: {{showAddForm ? '18rpx' : '0'}};">

@@ -7,6 +7,7 @@ Page({
     inputId: '',
     passwordInput: '',
     needPassword: false,
+    pwdHint: '',
     errorMsg: '',
     suggestions: [],
     teams: [],
@@ -85,13 +86,23 @@ Page({
     var trimmed = val.trim();
     var suggestions = trimmed ? stats.searchPlayers(trimmed).slice(0, 8) : [];
     var matched = trimmed ? stats.findPlayerByInput(trimmed) : null;
-    var adminName = matched && auth.isAdminName(matched.name) ? matched.name : '';
+    var bound = auth.getBoundName();
+    var isAdminHit = !!(matched && auth.isAdminName(matched.name));
+    var isSwitch = !!(matched && bound && matched.name !== bound);
+    var needPwd = isAdminHit || isSwitch;
+    var hint = '';
+    if (isSwitch) {
+      hint = '本机已绑定「' + bound + '」，换账号需管理员密码';
+    } else if (isAdminHit) {
+      hint = '该账号为管理员，需密码验证';
+    }
     this.setData({
       inputId: val,
       suggestions: suggestions,
       errorMsg: '',
-      needPassword: !!adminName,
-      passwordInput: adminName ? this.data.passwordInput : ''
+      needPassword: needPwd,
+      pwdHint: hint,
+      passwordInput: needPwd ? this.data.passwordInput : ''
     });
   },
 
@@ -107,6 +118,7 @@ Page({
       inputId: '',
       passwordInput: '',
       needPassword: false,
+      pwdHint: '',
       suggestions: [],
       errorMsg: ''
     });
@@ -125,6 +137,7 @@ Page({
       inputId: '',
       passwordInput: '',
       needPassword: false,
+      pwdHint: '',
       suggestions: [],
       errorMsg: '',
       expandedHalf: 0,
@@ -141,24 +154,13 @@ Page({
     var name = e.currentTarget.dataset.name;
     if (!name) return;
 
-    // 管理员账号先要求输入密码，不直接登录
-    if (auth.isAdminName(name)) {
-      this.setData({
-        inputId: name,
-        passwordInput: '',
-        needPassword: true,
-        suggestions: [],
-        errorMsg: '该账号为管理员，请输入管理员密码'
-      });
-      return;
-    }
-
     var res = auth.loginById(name);
     if (res.ok) {
       this.setData({
         inputId: '',
         passwordInput: '',
         needPassword: false,
+        pwdHint: '',
         suggestions: [],
         errorMsg: '',
         expandedHalf: 0,
@@ -166,10 +168,28 @@ Page({
       });
       this.loadState();
       wx.showToast({
-        title: '已登录：' + res.player.name,
+        title: res.isAdmin ? '管理员已登录' : '已登录：' + res.player.name,
         icon: 'success'
       });
+      return;
     }
+
+    // 管理员账号 / 本机换绑其他账号：先要密码，不直接登录
+    if (res.needPassword) {
+      this.setData({
+        inputId: name,
+        passwordInput: '',
+        needPassword: true,
+        pwdHint: res.switching
+          ? '本机已绑定「' + res.boundName + '」，换账号需管理员密码'
+          : '该账号为管理员，需密码验证',
+        suggestions: [],
+        errorMsg: res.message
+      });
+      return;
+    }
+
+    this.setData({ errorMsg: res.message });
   },
 
   // 已登录管理员账号但未验证密码时，单独解锁
@@ -194,23 +214,37 @@ Page({
   },
 
   switchAccount: function () {
-    auth.logout();
-    this.setData({
-      inputId: '',
-      passwordInput: '',
-      needPassword: false,
-      suggestions: [],
-      errorMsg: '',
-      currentPlayer: null,
-      isAdmin: false,
-      pendingAdminName: '',
-      avatarUrl: '',
-      avatarInitial: '',
-      myTeam: null,
-      myNextMatch: null,
-      upcomingMatches: [],
-      showMoreUpcoming: false,
-      expandedHalf: 0
+    var self = this;
+    var bound = auth.getBoundName();
+    wx.showModal({
+      title: '切换账号',
+      content: bound
+        ? '本机已绑定「' + bound + '」，换账号需要在登录时输入管理员密码。确认退出？'
+        : '确认退出当前账号？',
+      confirmText: '退出',
+      confirmColor: '#C0392B',
+      success: function (res) {
+        if (!res.confirm) return;
+        auth.logout();
+        self.setData({
+          inputId: '',
+          passwordInput: '',
+          needPassword: false,
+          pwdHint: '',
+          suggestions: [],
+          errorMsg: '',
+          currentPlayer: null,
+          isAdmin: false,
+          pendingAdminName: '',
+          avatarUrl: '',
+          avatarInitial: '',
+          myTeam: null,
+          myNextMatch: null,
+          upcomingMatches: [],
+          showMoreUpcoming: false,
+          expandedHalf: 0
+        });
+      }
     });
   },
 

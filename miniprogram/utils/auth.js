@@ -5,6 +5,8 @@ var hash = require('./hash.js');
 var STORAGE_KEY = 'laoyu_current_player_v1';
 var BY_TID_KEY = 'laoyu_player_by_tid_v1';
 var ADMIN_KEY = 'laoyu_admin_session_v1';
+// 本机绑定：记录这台设备上次登录过的选手，换绑别的 ID 需要管理员密码
+var BOUND_KEY = 'laoyu_device_bound_v1';
 
 // 管理员账号：只有这两个 ID 能进「录入 / 修改赛事」
 var ADMIN_NAMES = ['伊吹萃香', '知弦'];
@@ -53,6 +55,21 @@ function markAdmin(name) {
 function clearAdminFlag() {
   try {
     wx.removeStorageSync(ADMIN_KEY);
+  } catch (e) {}
+}
+
+// 本机绑定的选手 ID（退出登录不会清除，只有管理员密码验证通过后才换绑）
+function getBoundName() {
+  try {
+    return wx.getStorageSync(BOUND_KEY) || '';
+  } catch (e) {
+    return '';
+  }
+}
+
+function setBoundName(name) {
+  try {
+    wx.setStorageSync(BOUND_KEY, name || '');
   } catch (e) {}
 }
 
@@ -112,21 +129,30 @@ function loginById(rawInput, password) {
     };
   }
 
-  if (isAdminName(p.name)) {
+  var bound = getBoundName();
+  var switching = !!(bound && bound !== p.name);
+
+  if (isAdminName(p.name) || switching) {
     if (!password) {
       return {
         ok: false,
         needPassword: true,
+        switching: switching,
+        boundName: bound,
         adminName: p.name,
-        message: '该账号为管理员，请输入管理员密码'
+        message: switching
+          ? '本机已绑定「' + bound + '」，换账号需输入管理员密码'
+          : '该账号为管理员，请输入管理员密码'
       };
     }
     if (!passwordMatches(password)) {
       return {
         ok: false,
         needPassword: true,
+        switching: switching,
+        boundName: bound,
         adminName: p.name,
-        message: '管理员密码不正确'
+        message: switching ? '管理员密码不正确，无法换账号' : '管理员密码不正确'
       };
     }
   }
@@ -146,6 +172,9 @@ function loginById(rawInput, password) {
   } else {
     clearAdminFlag();
   }
+
+  // 登录成功即绑定本机（换绑其他 ID 才需要管理员密码）
+  setBoundName(p.name);
 
   syncAppGlobal(p.name);
   return {
@@ -195,6 +224,7 @@ module.exports = {
   ADMIN_NAMES: ADMIN_NAMES,
   isAdminName: isAdminName,
   isAdmin: isAdmin,
+  getBoundName: getBoundName,
   getCurrentPlayerName: getCurrentPlayerName,
   getCurrentPlayer: getCurrentPlayer,
   loginById: loginById,
