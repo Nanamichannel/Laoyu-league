@@ -96,6 +96,17 @@ node tools/verify.js
 2. 把 `project.config.json` 里的 `appid` 换成自己的小程序 AppID
 3. 上线流程见 [docs/发布指南.md](docs/发布指南.md)
 
+## 上传体验版（CI）
+
+需要小程序后台「开发管理 → 开发设置 → 小程序代码上传」生成的密钥（**不要提交进仓库**）：
+
+```powershell
+$env:MINIPROGRAM_KEY='C:\path\private.wx72f19f5e0d52b35b.key'
+node tools/upload.js 1.2.2 "本次改动说明"          # --dry-run 可先看命令
+```
+
+上传成功后到后台「版本管理」把该版本设为体验版。首次使用需在后台放行当前出口 IP。
+
 ## 已知限制
 
 - 选手 ID 登录态是**本机存储**（`wx.setStorageSync`），换设备需要重新输入一次 ID。
