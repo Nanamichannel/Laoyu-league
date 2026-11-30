@@ -144,7 +144,7 @@
     </block>
     <view wx:else class="empty-box" style="padding: 26rpx 0;">
       <view>当前比赛暂未录入半庄战报</view>
-      <view class="btn-ghost" style="margin-top: 16rpx;" bindtap="goMatchEntry">去录入第一场成绩 ›</view>
+      <view class="btn-ghost" wx:if="{{isAdmin}}" style="margin-top: 16rpx;" bindtap="goMatchEntry">去录入第一场成绩 ›</view>
     </view>
   </view>
 

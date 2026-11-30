@@ -1,6 +1,7 @@
 var store = require('../../utils/leagueStore.js');
 var stats = require('../../utils/stats.js');
 var fmt = require('../../utils/format.js');
+var auth = require('../../utils/auth.js');
 
 function emptyRows() {
   var rows = [];
@@ -50,6 +51,20 @@ Page({
   },
 
   onLoad: function (options) {
+    // 只有管理员账号（伊吹萃香 / 知弦，且已通过密码验证）能进入录入页
+    if (!auth.isAdmin()) {
+      this.denied = true;
+      wx.showModal({
+        title: '无管理权限',
+        content: '录入或修改赛果仅限管理员账号（伊吹萃香、知弦），请先在「我的」页用管理员密码登录。',
+        showCancel: false,
+        confirmText: '知道了',
+        success: function () {
+          wx.navigateBack({ delta: 1 });
+        }
+      });
+      return;
+    }
     var tid = (options && options.tid) ? decodeURIComponent(options.tid) : store.getActiveTournamentId();
     this.setData({ tid: tid });
     this.reloadTournament(0);

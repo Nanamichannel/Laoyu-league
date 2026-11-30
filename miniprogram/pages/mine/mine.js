@@ -5,12 +5,16 @@ var avatar = require('../../utils/avatar.js');
 Page({
   data: {
     inputId: '',
+    passwordInput: '',
+    needPassword: false,
     errorMsg: '',
     suggestions: [],
     teams: [],
     selectedTeamId: '',
     selectedTeamMembers: [],
     currentPlayer: null,
+    isAdmin: false,
+    pendingAdminName: '',
     avatarUrl: '',
     avatarInitial: '',
     myTeam: null,
@@ -53,12 +57,15 @@ Page({
     var myNextMatch = upcoming.length ? upcoming[0] : null;
     var defaultTeamId = this.data.selectedTeamId || (s.teams.length ? s.teams[0].id : '');
     var defaultMembers = this.getTeamMembers(defaultTeamId);
+    var adminOk = auth.isAdmin();
 
     this.setData({
       teams: s.teams,
       selectedTeamId: defaultTeamId,
       selectedTeamMembers: defaultMembers,
       currentPlayer: player,
+      isAdmin: adminOk,
+      pendingAdminName: (player && auth.isAdminName(player.name) && !adminOk) ? player.name : '',
       avatarUrl: player ? avatar.urlOf(player.name) : '',
       avatarInitial: player ? avatar.initialOf(player.name) : '',
       myTeam: myTeam,
@@ -77,9 +84,20 @@ Page({
     var val = e.detail.value || '';
     var trimmed = val.trim();
     var suggestions = trimmed ? stats.searchPlayers(trimmed).slice(0, 8) : [];
+    var matched = trimmed ? stats.findPlayerByInput(trimmed) : null;
+    var adminName = matched && auth.isAdminName(matched.name) ? matched.name : '';
     this.setData({
       inputId: val,
       suggestions: suggestions,
+      errorMsg: '',
+      needPassword: !!adminName,
+      passwordInput: adminName ? this.data.passwordInput : ''
+    });
+  },
+
+  onPasswordInput: function (e) {
+    this.setData({
+      passwordInput: e.detail.value || '',
       errorMsg: ''
     });
   },
@@ -87,19 +105,26 @@ Page({
   clearInput: function () {
     this.setData({
       inputId: '',
+      passwordInput: '',
+      needPassword: false,
       suggestions: [],
       errorMsg: ''
     });
   },
 
   submitLogin: function () {
-    var res = auth.loginById(this.data.inputId);
+    var res = auth.loginById(this.data.inputId, this.data.passwordInput);
     if (!res.ok) {
-      this.setData({ errorMsg: res.message });
+      this.setData({
+        errorMsg: res.message,
+        needPassword: !!res.needPassword || this.data.needPassword
+      });
       return;
     }
     this.setData({
       inputId: '',
+      passwordInput: '',
+      needPassword: false,
       suggestions: [],
       errorMsg: '',
       expandedHalf: 0,
@@ -107,7 +132,7 @@ Page({
     });
     this.loadState();
     wx.showToast({
-      title: '已登录：' + res.player.name,
+      title: res.isAdmin ? '管理员已登录' : '已登录：' + res.player.name,
       icon: 'success'
     });
   },
@@ -115,10 +140,25 @@ Page({
   quickLogin: function (e) {
     var name = e.currentTarget.dataset.name;
     if (!name) return;
+
+    // 管理员账号先要求输入密码，不直接登录
+    if (auth.isAdminName(name)) {
+      this.setData({
+        inputId: name,
+        passwordInput: '',
+        needPassword: true,
+        suggestions: [],
+        errorMsg: '该账号为管理员，请输入管理员密码'
+      });
+      return;
+    }
+
     var res = auth.loginById(name);
     if (res.ok) {
       this.setData({
         inputId: '',
+        passwordInput: '',
+        needPassword: false,
         suggestions: [],
         errorMsg: '',
         expandedHalf: 0,
@@ -130,6 +170,19 @@ Page({
         icon: 'success'
       });
     }
+  },
+
+  // 已登录管理员账号但未验证密码时，单独解锁
+  verifyAdminPassword: function () {
+    var name = this.data.pendingAdminName || (this.data.currentPlayer ? this.data.currentPlayer.name : '');
+    var res = auth.verifyAdmin(name, this.data.passwordInput);
+    if (!res.ok) {
+      this.setData({ errorMsg: res.message });
+      return;
+    }
+    this.setData({ passwordInput: '', errorMsg: '', pendingAdminName: '' });
+    this.loadState();
+    wx.showToast({ title: '管理员已解锁', icon: 'success' });
   },
 
   selectTeamGroup: function (e) {
@@ -144,9 +197,13 @@ Page({
     auth.logout();
     this.setData({
       inputId: '',
+      passwordInput: '',
+      needPassword: false,
       suggestions: [],
       errorMsg: '',
       currentPlayer: null,
+      isAdmin: false,
+      pendingAdminName: '',
       avatarUrl: '',
       avatarInitial: '',
       myTeam: null,

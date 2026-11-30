@@ -4,7 +4,7 @@ var avatar = require('./utils/avatar.js');
 App({
   globalData: {
     leagueName: 'L.LEAGUE',
-    version: '1.1.0',
+    version: '1.2.0',
     currentPlayerName: '',
     scheduleFilterIntent: ''
   },

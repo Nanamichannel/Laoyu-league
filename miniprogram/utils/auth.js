@@ -1,8 +1,16 @@
 var stats = require('./stats.js');
 var store = require('./leagueStore.js');
+var hash = require('./hash.js');
 
 var STORAGE_KEY = 'laoyu_current_player_v1';
 var BY_TID_KEY = 'laoyu_player_by_tid_v1';
+var ADMIN_KEY = 'laoyu_admin_session_v1';
+
+// 管理员账号：只有这两个 ID 能进「录入 / 修改赛事」
+var ADMIN_NAMES = ['伊吹萃香', '知弦'];
+var ADMIN_SALT = 'l.league:';
+// 口令以 sha256(ADMIN_SALT + 明文) 校验，代码里只保存摘要
+var ADMIN_HASH = 'f6d7f80790734121f544407c0699dbbd59b3a7ab115feb1e8f3cb1f1b3df3cac';
 
 function syncAppGlobal(name) {
   if (typeof getApp === 'function') {
@@ -26,6 +34,38 @@ function setMap(m) {
   try {
     wx.setStorageSync(BY_TID_KEY, m);
   } catch (e) {}
+}
+
+function isAdminName(name) {
+  return !!name && ADMIN_NAMES.indexOf(name) >= 0;
+}
+
+function passwordMatches(input) {
+  return hash.sha256(ADMIN_SALT + String(input == null ? '' : input)) === ADMIN_HASH;
+}
+
+function markAdmin(name) {
+  try {
+    wx.setStorageSync(ADMIN_KEY, { name: name, at: Date.now() });
+  } catch (e) {}
+}
+
+function clearAdminFlag() {
+  try {
+    wx.removeStorageSync(ADMIN_KEY);
+  } catch (e) {}
+}
+
+// 是否拥有管理权限：当前登录 ID 在管理员名单内，且本次登录已通过密码验证
+function isAdmin() {
+  var name = getCurrentPlayerName();
+  if (!isAdminName(name)) return false;
+  try {
+    var flag = wx.getStorageSync(ADMIN_KEY);
+    return !!(flag && flag.name === name);
+  } catch (e) {
+    return false;
+  }
 }
 
 function getCurrentPlayerName() {
@@ -55,7 +95,8 @@ function getCurrentPlayer() {
   return stats.getPlayer(name);
 }
 
-function loginById(rawInput) {
+// 登录：管理员账号必须带正确密码
+function loginById(rawInput, password) {
   var trimmed = String(rawInput || '').trim();
   if (!trimmed) {
     return {
@@ -70,6 +111,26 @@ function loginById(rawInput) {
       message: '未找到选手「' + trimmed + '」，请核对拼写或从下方队伍名册点选'
     };
   }
+
+  if (isAdminName(p.name)) {
+    if (!password) {
+      return {
+        ok: false,
+        needPassword: true,
+        adminName: p.name,
+        message: '该账号为管理员，请输入管理员密码'
+      };
+    }
+    if (!passwordMatches(password)) {
+      return {
+        ok: false,
+        needPassword: true,
+        adminName: p.name,
+        message: '管理员密码不正确'
+      };
+    }
+  }
+
   var tid = store.getActiveTournamentId();
   var map = getMap();
   map[tid] = p.name;
@@ -79,14 +140,42 @@ function loginById(rawInput) {
       wx.setStorageSync(STORAGE_KEY, p.name);
     } catch (e) {}
   }
+
+  if (isAdminName(p.name)) {
+    markAdmin(p.name);
+  } else {
+    clearAdminFlag();
+  }
+
   syncAppGlobal(p.name);
   return {
     ok: true,
-    player: p
+    player: p,
+    isAdmin: isAdminName(p.name)
   };
 }
 
+// 已登录但未验证管理员密码时，单独补验证
+function verifyAdmin(name, password) {
+  var current = getCurrentPlayerName();
+  if (!name || name !== current) {
+    return { ok: false, message: '请先登录该账号' };
+  }
+  if (!isAdminName(name)) {
+    return { ok: false, message: '该账号没有管理权限' };
+  }
+  if (!password) {
+    return { ok: false, message: '请输入管理员密码' };
+  }
+  if (!passwordMatches(password)) {
+    return { ok: false, message: '管理员密码不正确' };
+  }
+  markAdmin(name);
+  return { ok: true };
+}
+
 function logout() {
+  clearAdminFlag();
   var tid = store.getActiveTournamentId();
   var map = getMap();
   if (map[tid]) {
@@ -103,8 +192,12 @@ function logout() {
 
 module.exports = {
   STORAGE_KEY: STORAGE_KEY,
+  ADMIN_NAMES: ADMIN_NAMES,
+  isAdminName: isAdminName,
+  isAdmin: isAdmin,
   getCurrentPlayerName: getCurrentPlayerName,
   getCurrentPlayer: getCurrentPlayer,
   loginById: loginById,
+  verifyAdmin: verifyAdmin,
   logout: logout
 };

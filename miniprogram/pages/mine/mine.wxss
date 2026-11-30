@@ -86,6 +86,28 @@
   flex-shrink: 0;
 }
 
+.pwd-wrap {
+  margin-top: 14rpx;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.admin-badge {
+  flex-shrink: 0;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  background: #C9A227;
+  color: #0B3D2E;
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
 /* 头像 */
 .id-block {
   display: flex;

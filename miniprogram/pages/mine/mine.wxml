@@ -22,6 +22,16 @@
         <view class="clear-btn" wx:if="{{inputId}}" bindtap="clearInput">清除</view>
       </view>
 
+      <view class="login-input-wrap pwd-wrap" wx:if="{{needPassword}}">
+        <input class="login-input"
+               password
+               value="{{passwordInput}}"
+               placeholder="管理员密码"
+               confirm-type="done"
+               bindinput="onPasswordInput"
+               bindconfirm="submitLogin" />
+      </view>
+
       <view class="err-text" wx:if="{{errorMsg}}">{{errorMsg}}</view>
 
       <!-- 实时模糊候选 -->
@@ -80,7 +90,10 @@
             <view class="avatar-dot">＋</view>
           </button>
           <view class="id-text">
-            <view class="hero-title">{{currentPlayer.name}}</view>
+            <view class="title-row">
+              <view class="hero-title">{{currentPlayer.name}}</view>
+              <view class="admin-badge" wx:if="{{isAdmin}}">管理员</view>
+            </view>
             <view class="hero-sub" bindtap="goTeam" data-id="{{myTeam.id}}">
               {{myTeam.name}}（队伍 #{{myTeam.rank}}）· 点击查看队情 ›
             </view>
@@ -98,6 +111,22 @@
         <view class="btn-ghost-dark" bindtap="copyMyStats">复制战绩</view>
         <view class="btn-ghost-dark" bindtap="switchAccount">切换 ID</view>
       </view>
+    </view>
+
+    <!-- 管理员验证（已登录但本次未验证密码） -->
+    <view class="card" wx:if="{{pendingAdminName && !isAdmin}}">
+      <view class="section-title">管理员验证</view>
+      <view class="muted" style="margin: 10rpx 0 18rpx;">{{pendingAdminName}} 拥有录入 / 修改赛果权限，请输入管理员密码解锁。</view>
+      <view class="login-input-wrap">
+        <input class="login-input"
+               password
+               value="{{passwordInput}}"
+               placeholder="管理员密码"
+               bindinput="onPasswordInput"
+               bindconfirm="verifyAdminPassword" />
+      </view>
+      <view class="err-text" wx:if="{{errorMsg}}">{{errorMsg}}</view>
+      <view class="btn-primary" style="margin-top: 18rpx;" bindtap="verifyAdminPassword">解锁管理员权限</view>
     </view>
 
     <!-- 自己队伍下次比赛 -->

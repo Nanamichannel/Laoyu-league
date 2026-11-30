@@ -44,6 +44,7 @@ Page({
       topTeams: s.teams.slice(0, 3),
       topPlayers: s.players.slice(0, 3),
       currentPlayer: currentPlayer,
+      isAdmin: auth.isAdmin(),
       myTeam: myTeam,
       myNextMatch: myNextMatch
     });
@@ -56,6 +57,10 @@ Page({
   },
 
   goMatchEntry: function () {
+    if (!auth.isAdmin()) {
+      wx.showToast({ title: '仅管理员可录入赛果', icon: 'none' });
+      return;
+    }
     wx.navigateTo({
       url: '/pages/match-entry/match-entry?tid=' + encodeURIComponent(this.data.tournamentId || '')
     });

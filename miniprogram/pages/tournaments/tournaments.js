@@ -1,10 +1,21 @@
 var store = require('../../utils/leagueStore.js');
 var stats = require('../../utils/stats.js');
+var auth = require('../../utils/auth.js');
+
+function requireAdmin(actionLabel) {
+  if (auth.isAdmin()) return true;
+  wx.showToast({
+    title: '仅管理员可' + (actionLabel || '修改赛事'),
+    icon: 'none'
+  });
+  return false;
+}
 
 Page({
   data: {
     tournaments: [],
     activeId: '',
+    isAdmin: false,
     showAddForm: false,
     newName: '',
     newStage: 'regular',
@@ -31,14 +42,14 @@ Page({
     this.setData({
       tournaments: list,
       activeId: activeId,
+      isAdmin: auth.isAdmin(),
       copySourceId: this.data.copySourceId || store.BUILTIN_ID
     });
   },
 
   switchTournament: function (e) {
     var tid = e.currentTarget.dataset.id;
-    if (!tid) return;
-    store.setActiveTournamentId(tid);
+    if (!tid) return;    store.setActiveTournamentId(tid);
     stats.invalidateCache();
     this.refreshList();
     wx.showToast({
@@ -48,6 +59,7 @@ Page({
   },
 
   goMatchEntry: function (e) {
+    if (!requireAdmin('录入赛果')) return;
     var tid = e.currentTarget.dataset.id;
     if (!tid) return;
     wx.navigateTo({
@@ -56,6 +68,7 @@ Page({
   },
 
   toggleAddForm: function () {
+    if (!requireAdmin('新建赛事')) return;
     this.setData({
       showAddForm: !this.data.showAddForm,
       formError: ''
@@ -96,6 +109,7 @@ Page({
   },
 
   submitCreate: function () {
+    if (!requireAdmin('新建赛事')) return;
     var opts = {
       name: this.data.newName,
       stage: this.data.newStage,
@@ -126,6 +140,7 @@ Page({
   },
 
   deleteTournament: function (e) {
+    if (!requireAdmin('删除赛事')) return;
     var tid = e.currentTarget.dataset.id;
     var name = e.currentTarget.dataset.name;
     var self = this;
@@ -149,10 +164,11 @@ Page({
   },
 
   resetBuiltIn: function () {
+    if (!requireAdmin('还原赛事数据')) return;
     var self = this;
     wx.showModal({
       title: '还原内置赛事数据',
-      content: '将清除你在「' + store.BUILTIN_NAME + '」上本地新增/修改的赛果，恢复到初始 26 半庄数据。确认继续？',
+      content: '将清除你在「' + store.BUILTIN_NAME + '」上本地新增/修改的赛果，恢复到内置赛事数据。确认继续？',
       confirmColor: '#C0392B',
       success: function (res) {
         if (!res.confirm) return;
@@ -181,6 +197,7 @@ Page({
   },
 
   toggleImportBox: function () {
+    if (!requireAdmin('导入赛事')) return;
     this.setData({
       showImportBox: !this.data.showImportBox,
       importError: ''
@@ -195,6 +212,7 @@ Page({
   },
 
   submitImport: function () {
+    if (!requireAdmin('导入赛事')) return;
     var res = store.importTournamentJson(this.data.importJsonText, true);
     if (!res.ok) {
       this.setData({ importError: res.message });

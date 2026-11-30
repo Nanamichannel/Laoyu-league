@@ -149,15 +149,71 @@ function run() {
   assert.strictEqual(auth.getCurrentPlayerName(), '', 'Initial auth should be empty');
   const failRes = auth.loginById('不存在的选手');
   assert.strictEqual(failRes.ok, false, 'Invalid player should fail login');
-  const exactRes = auth.loginById('知弦');
+
+  // 普通账号：不需要密码，也没有管理权限
+  const exactRes = auth.loginById('十一');
   assert.strictEqual(exactRes.ok, true, 'Exact login should succeed');
-  assert.strictEqual(auth.getCurrentPlayerName(), '知弦');
+  assert.strictEqual(auth.getCurrentPlayerName(), '十一');
+  assert.strictEqual(auth.isAdmin(), false, 'Normal player must not be admin');
+  auth.logout();
+
   const ciRes = auth.loginById('  MIOMIO ');
   assert.strictEqual(ciRes.ok, true, 'Case-insensitive login should succeed');
   assert.strictEqual(ciRes.player.name, 'miomio');
   assert.strictEqual(auth.getCurrentPlayer().teamName, '叠词词');
+  assert.strictEqual(auth.isAdmin(), false, 'miomio must not be admin');
   auth.logout();
   assert.strictEqual(auth.getCurrentPlayerName(), '', 'Logout should clear current player');
+
+  // 5.4) 管理员权限：仅伊吹萃香 / 知弦，且必须密码
+  assert.deepStrictEqual(auth.ADMIN_NAMES.slice().sort(), ['伊吹萃香', '知弦'].sort(), 'Admin names mismatch');
+  assert.strictEqual(auth.isAdminName('知弦'), true);
+  assert.strictEqual(auth.isAdminName('十一'), false);
+
+  const noPw = auth.loginById('知弦');
+  assert.strictEqual(noPw.ok, false, 'Admin without password must fail');
+  assert.strictEqual(noPw.needPassword, true, 'Should ask for password');
+  assert.strictEqual(auth.getCurrentPlayerName(), '', 'Failed admin login must not set player');
+
+  const wrongPw = auth.loginById('知弦', 'wrong-password');
+  assert.strictEqual(wrongPw.ok, false, 'Wrong password must fail');
+  assert.strictEqual(auth.isAdmin(), false, 'Wrong password must not grant admin');
+
+  const okAdmin = auth.loginById('知弦', 'laoyu123');
+  assert.strictEqual(okAdmin.ok, true, 'Correct password should log in');
+  assert.strictEqual(okAdmin.isAdmin, true);
+  assert.strictEqual(auth.isAdmin(), true, '知弦 should be admin after login');
+  auth.logout();
+  assert.strictEqual(auth.isAdmin(), false, 'Logout must revoke admin');
+
+  const admin2 = auth.loginById('伊吹萃香', 'laoyu123');
+  assert.strictEqual(admin2.ok, true, 'Second admin should log in');
+  assert.strictEqual(auth.isAdmin(), true, '伊吹萃香 should be admin');
+  auth.logout();
+
+  // 未验证密码的会话（模拟升级前已登录）不能直接拿到管理权限
+  memStore['laoyu_player_by_tid_v1'] = { [store.BUILTIN_ID]: '知弦' };
+  memStore['laoyu_current_player_v1'] = '知弦';
+  assert.strictEqual(auth.getCurrentPlayerName(), '知弦');
+  assert.strictEqual(auth.isAdmin(), false, 'Legacy session must not be admin without password');
+  const unlock = auth.verifyAdmin('知弦', 'laoyu123');
+  assert.strictEqual(unlock.ok, true, 'verifyAdmin should unlock');
+  assert.strictEqual(auth.isAdmin(), true);
+  const badUnlock = auth.verifyAdmin('十一', 'laoyu123');
+  assert.strictEqual(badUnlock.ok, false, 'Non-admin name cannot be unlocked');
+  auth.logout();
+  memStore['laoyu_player_by_tid_v1'] = {};
+  memStore['laoyu_current_player_v1'] = '';
+
+  // 口令以 sha256 存在代码里，仓库中不出现明文
+  const hashMod = require(path.join(MP_DIR, 'utils/hash.js'));
+  assert.strictEqual(hashMod.sha256('abc'), 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad', 'sha256 wrong');
+  const authSrc = fs.readFileSync(path.join(MP_DIR, 'utils/auth.js'), 'utf8');
+  assert(!authSrc.includes('laoyu123'), 'auth.js must not contain plaintext password');
+  const entrySrc = fs.readFileSync(path.join(MP_DIR, 'pages/match-entry/match-entry.js'), 'utf8');
+  assert(entrySrc.includes('auth.isAdmin()'), 'match-entry must guard by admin');
+  const tourSrc = fs.readFileSync(path.join(MP_DIR, 'pages/tournaments/tournaments.js'), 'utf8');
+  assert(tourSrc.includes('requireAdmin'), 'tournaments must guard by admin');
 
   // 5.5) 头像：本地模式（未配置服务时）保存、读取、移除
   const avatar = require(path.join(MP_DIR, 'utils/avatar.js'));
