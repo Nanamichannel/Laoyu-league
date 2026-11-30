@@ -17,3 +17,8 @@ Thumbs.db
 
 # 临时导出（xlsx 转 JSON 等排查用）
 tmp/
+
+# 代码上传密钥，绝不能入库
+*.key
+private.*.key
+.secrets/
