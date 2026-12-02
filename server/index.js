@@ -19,6 +19,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const league = require('./league.js');
 
 const PORT = Number(process.env.PORT || 8787);
 const TOKEN = process.env.UPLOAD_TOKEN || '';
@@ -240,6 +241,50 @@ const server = http.createServer((req, res) => {
   if (req.method === 'OPTIONS') {
     res.writeHead(204);
     res.end();
+    return;
+  }
+
+  // 赛程数据接口（选手账号 / 比赛 / 成绩）
+  const isLeagueRoute = urlPath.indexOf('/api/league') === 0 ||
+    urlPath.indexOf('/api/players') === 0 ||
+    urlPath.indexOf('/api/tournaments') === 0;
+  if (isLeagueRoute) {
+    const pathname = urlPath.split('?')[0];
+    if (req.method === 'GET') {
+      const q = new URL('http://local' + urlPath).searchParams;
+      const handled = league.handle(req, res, pathname, { tid: q.get('tid') || '' });
+      if (!handled) sendJson(res, 404, { ok: false, message: 'not found' });
+      return;
+    }
+    readBody(req, (err, buf) => {
+      if (err) {
+        sendJson(res, 413, { ok: false, message: '请求体过大' });
+        return;
+      }
+      let body = {};
+      try {
+        body = buf.length ? JSON.parse(buf.toString('utf8')) : {};
+      } catch (e) {
+        sendJson(res, 400, { ok: false, message: 'JSON 解析失败' });
+        return;
+      }
+      const handled = league.handle(req, res, pathname, body);
+      if (!handled) sendJson(res, 404, { ok: false, message: 'not found' });
+    });
+    return;
+  }
+
+  // 管理页：新建选手 / 比赛 / 队伍 / 成绩
+  if (req.method === 'GET' && (urlPath === '/admin' || urlPath === '/admin/')) {
+    const file = path.join(__dirname, 'admin.html');
+    fs.readFile(file, (err, buf) => {
+      if (err) {
+        sendJson(res, 500, { ok: false, message: 'admin.html 缺失' });
+        return;
+      }
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': buf.length });
+      res.end(buf);
+    });
     return;
   }
 

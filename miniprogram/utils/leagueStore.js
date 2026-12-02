@@ -3,6 +3,15 @@ var BASE_LEAGUE = require('../data/league.js');
 var BUILTIN_ID = 'laoyu_2026_10';
 var BUILTIN_NAME = '捞鱼雀庄10月团队赛';
 
+// 服务端热更新：用远端快照替换内置数据（离线时仍用包里这份）
+function setBaseLeague(data, name) {
+  if (!data || !Array.isArray(data.players) || !Array.isArray(data.records)) return false;
+  BASE_LEAGUE = data;
+  if (name) BUILTIN_NAME = String(name);
+  bumpVersion();
+  return true;
+}
+
 var KEY_ACTIVE_TID = 'laoyu_active_tid_v1';
 var KEY_BUILTIN_PATCH = 'laoyu_builtin_patch_v1';
 var KEY_CUSTOM_LIST = 'laoyu_custom_tournaments_v1';
@@ -660,6 +669,7 @@ function importTournamentJson(jsonStr, setActive) {
 module.exports = {
   BUILTIN_ID: BUILTIN_ID,
   BUILTIN_NAME: BUILTIN_NAME,
+  setBaseLeague: setBaseLeague,
   getVersion: getVersion,
   listTournaments: listTournaments,
   getActiveTournamentId: getActiveTournamentId,

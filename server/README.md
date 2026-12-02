@@ -108,6 +108,23 @@ node tools/test-avatar-api.js      # 服务端：上传/映射/鉴权/文件校�
 node tools/test-avatar-client.js   # 端到端：小程序 avatar.js + 真实服务
 ```
 
+## 六、赛程数据接口（不发版更新比赛/选手/成绩）
+
+同一个服务还提供赛程数据接口，模型是「选手账号 + 比赛」：
+
+| 接口 | 用途 |
+|---|---|
+| `GET /api/league/builtin` | 小程序取数（和 `data/league.js` 同结构） |
+| `GET /api/league` | 全量模型，后台页用 |
+| `POST /api/players` | 新建选手账号 |
+| `POST /api/tournaments` | 新建比赛（含队伍） |
+| `POST /api/tournaments/:tid/teams/:teamId/players` | 选手加入队伍 |
+| `POST /api/tournaments/:tid/results` | 录入半庄成绩 |
+
+数据文件在 `LEAGUE_DATA_DIR/league.json`（默认 `server/data/`），首次部署把仓库里的 `server/data/league.json` 拷过去。写接口需要 `ADMIN_TOKEN` 口令；浏览器后台在 `https://你的域名/admin`。
+
+详见 [docs/数据热更新.md](../docs/数据热更新.md)。
+
 ## 七、安全提示（重要）
 
 - `UPLOAD_TOKEN` 写在小程序代码里，**能被反编译看到**，它只能挡住“随手乱传”的人，挡不住有心人。要真正防刷，得在服务端校验微信登录态：小程序 `wx.login` 拿 `code` → 服务端用 AppID/AppSecret 调 `jscode2session` 换 `openid` → 只允许名册内的选手上传。需要的话我可以加。

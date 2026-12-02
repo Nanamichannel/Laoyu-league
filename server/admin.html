@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L.LEAGUE 后台</title>
+<style>
+  :root {
+    --ink:#16211D; --muted:#7C8783; --line:#E4EAE6; --green:#0B6E4F;
+    --bg:#F6F8F7; --card:#FFFFFF; --gold:#C9A227; --red:#C0392B;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:15px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+  header { background:var(--green); color:#fff; padding:18px 28px;
+           display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:19px; margin:0; font-weight:600; letter-spacing:.5px; }
+  header .spacer { flex:1; }
+  header input { width:220px; padding:7px 10px; border-radius:8px; border:0; font-size:14px; }
+  main { max-width:1080px; margin:24px auto 60px; padding:0 20px;
+         display:grid; gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; }
+  .card h2 { margin:0 0 4px; font-size:16px; }
+  .card .hint { color:var(--muted); font-size:13px; margin:0 0 14px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  input, select, textarea { font:inherit; padding:8px 10px; border:1px solid var(--line);
+        border-radius:8px; background:#fff; }
+  textarea { width:100%; min-height:86px; resize:vertical; }
+  button { font:inherit; border:0; border-radius:8px; padding:9px 18px; cursor:pointer;
+           background:var(--green); color:#fff; font-weight:600; }
+  button.ghost { background:#EDF4F0; color:var(--green); }
+  button:disabled { opacity:.5; cursor:default; }
+  .list { margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; }
+  .tag { background:#EDF4F0; border-radius:999px; padding:4px 12px; font-size:13px; }
+  .tag b { color:var(--green); }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:500; font-size:13px; }
+  .msg { margin-top:10px; font-size:13px; min-height:20px; }
+  .msg.ok { color:var(--green); } .msg.err { color:var(--red); }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .grid4 label { display:block; font-size:12px; color:var(--muted); }
+  .grid4 select, .grid4 input { width:100%; }
+  @media (max-width:760px){ .grid4 { grid-template-columns:repeat(2,1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>L.LEAGUE · 后台</h1>
+  <span class="spacer"></span>
+  <input id="token" type="password" placeholder="管理口令（ADMIN_TOKEN）">
+  <button class="ghost" onclick="saveToken()">保存口令</button>
+</header>
+
+<main>
+  <section class="card">
+    <h2>选手账号</h2>
+    <p class="hint">选手是独立账号，跨比赛复用；一个选手在同一场比赛里只能属于一支队。</p>
+    <div class="row">
+      <input id="playerName" placeholder="选手名，例如：知弦">
+      <button onclick="createPlayer()">新建选手</button>
+      <button class="ghost" onclick="loadAll()">刷新</button>
+    </div>
+    <div id="players" class="list"></div>
+    <div id="msgPlayer" class="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>比赛</h2>
+    <p class="hint">一场比赛拥有自己的队伍、赛程和成绩，选手从已有账号里挑。</p>
+    <div class="row">
+      <input id="tourName" placeholder="比赛名，例如：捞鱼雀庄11月赛" style="flex:1;min-width:220px">
+      <select id="tourStage">
+        <option value="regular">常规赛</option>
+        <option value="semi">半决赛</option>
+        <option value="final">决赛</option>
+      </select>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <textarea id="tourTeams" placeholder="队伍名，一行一个：&#10;动物园&#10;叠词词&#10;咸鱼难吃&#10;随便玩玩"></textarea>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button onclick="createTournament()">新建比赛</button>
+    </div>
+    <div id="msgTour" class="msg"></div>
+    <table>
+      <thead><tr><th>比赛</th><th>队伍</th><th>选手</th><th>半庄</th><th>赛程天</th></tr></thead>
+      <tbody id="tourBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>队伍加人</h2>
+    <p class="hint">把已有选手账号加到某场比赛的某支队伍里。</p>
+    <div class="row">
+      <select id="teamTour" onchange="refreshTeamOptions()"></select>
+      <select id="teamSel"></select>
+      <select id="playerSel"></select>
+      <button onclick="addToTeam()">加入队伍</button>
+    </div>
+    <div id="msgTeam" class="msg"></div>
+    <div id="teamRoster" class="list"></div>
+  </section>
+
+  <section class="card">
+    <h2>成绩录入</h2>
+    <p class="hint">一个半庄一次，填 4 名选手的得点（可负）。同分自动并列，队伍由名单自动判定。</p>
+    <div class="row">
+      <select id="resTour" onchange="refreshResultOptions()"></select>
+      <input id="resHalf" type="number" min="1" placeholder="半庄号" style="width:110px">
+      <input id="resDate" type="date" style="width:170px">
+    </div>
+    <div class="grid4" style="margin-top:12px" id="resSeats"></div>
+    <div class="row" style="margin-top:12px">
+      <button onclick="saveResult()">保存这个半庄</button>
+    </div>
+    <div id="msgResult" class="msg"></div>
+  </section>
+</main>
+
+<script>
+let DB = { players: [], tournaments: [] };
+const $ = (id) => document.getElementById(id);
+
+function token() { return localStorage.getItem('ll_admin_token') || $('token').value.trim(); }
+function saveToken() { localStorage.setItem('ll_admin_token', $('token').value.trim()); msg('msgPlayer', '口令已保存在本机', true); }
+function msg(id, text, ok) { const el = $(id); el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
+
+async function api(path, body) {
+  const res = await fetch(path, {
+    method: body ? 'POST' : 'GET',
+    headers: { 'content-type': 'application/json' },
+    body: body ? JSON.stringify(Object.assign({ token: token() }, body)) : undefined
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
+  return data;
+}
+
+async function loadAll() {
+  try {
+    DB = await api('/api/league');
+    renderPlayers(); renderTournaments(); refreshTeamOptions(); refreshResultOptions();
+  } catch (e) { msg('msgPlayer', e.message, false); }
+}
+
+function renderPlayers() {
+  $('players').innerHTML = DB.players.map(p => `<span class="tag">${esc(p.name)}</span>`).join('');
+}
+
+function renderTournaments() {
+  $('tourBody').innerHTML = DB.tournaments.map(t =>
+    `<tr><td>${esc(t.name)}</td><td>${t.teamCount}</td><td>${t.playerCount}</td><td>${t.halfCount}</td><td>${t.scheduleDays}</td></tr>`
+  ).join('') || '<tr><td colspan="5" style="color:#999">还没有比赛</td></tr>';
+}
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
+
+async function createPlayer() {
+  const name = $('playerName').value.trim();
+  if (!name) return msg('msgPlayer', '先填选手名', false);
+  try { const r = await api('/api/players', { name }); $('playerName').value = ''; msg('msgPlayer', '已添加：' + r.player.name, true); await loadAll(); }
+  catch (e) { msg('msgPlayer', e.message, false); }
+}
+
+async function createTournament() {
+  const name = $('tourName').value.trim();
+  const teams = $('tourTeams').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!name) return msg('msgTour', '先填比赛名', false);
+  if (teams.length < 2) return msg('msgTour', '至少 2 支队伍，一行一个', false);
+  try { const r = await api('/api/tournaments', { name, stage: $('tourStage').value, teams }); msg('msgTour', '已创建：' + r.tournament.name, true); $('tourName').value=''; $('tourTeams').value=''; await loadAll(); }
+  catch (e) { msg('msgTour', e.message, false); }
+}
+
+function refreshTeamOptions() {
+  const opts = DB.tournaments.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('');
+  $('teamTour').innerHTML = opts; $('resTour').innerHTML = opts;
+  refreshTeamSelect(); refreshPlayerSelect(); renderRoster();
+}
+
+function currentTour() { return DB.tournaments.find(t => t.id === $('teamTour').value); }
+
+function refreshTeamSelect() {
+  const t = currentTour(); if (!t) return;
+  $('teamSel').innerHTML = `<option value="">选择队伍</option>` +
+    t.teams.map(tm => `<option value="${tm.id}">${esc(tm.name)}</option>`).join('');
+  $('teamSel').onchange = renderRoster;
+}
+
+function refreshPlayerSelect() {
+  $('playerSel').innerHTML = `<option value="">选择选手</option>` +
+    DB.players.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+}
+
+function renderRoster() {
+  const t = currentTour(); if (!t) return;
+  const teamId = $('teamSel').value;
+  const team = t.teams.find(x => x.id === teamId);
+  if (!team) { $('teamRoster').innerHTML = ''; return; }
+  $('teamRoster').innerHTML = team.playerIds.map(id => {
+    const p = DB.players.find(x => x.id === id);
+    return `<span class="tag">${p ? esc(p.name) : id}</span>`;
+  }).join('') || '<span class="tag">还没有队员</span>';
+}
+
+async function addToTeam() {
+  const t = currentTour(); const teamId = $('teamSel').value; const playerId = $('playerSel').value;
+  if (!t || !teamId || !playerId) return msg('msgTeam', '选比赛、队伍和选手', false);
+  try { const r = await api(`/api/tournaments/${t.id}/teams/${teamId}/players`, { playerId }); msg('msgTeam', '已加入：' + r.name, true); await loadAll(); }
+  catch (e) { msg('msgTeam', e.message, false); }
+}
+
+function refreshResultOptions() {
+  const t = DB.tournaments.find(x => x.id === $('resTour').value); if (!t) return;
+  const teamOf = {};
+  t.teams.forEach(tm => tm.playerIds.forEach(id => teamOf[id] = tm.name));
+  const options = DB.players.filter(p => teamOf[p.id]).map(p =>
+    `<option value="${p.id}">${esc(p.name)}（${esc(teamOf[p.id])}）</option>`).join('');
+  $('resSeats').innerHTML = [0,1,2,3].map(i =>
+    `<div><label>第 ${i+1} 位</label><select data-seat="${i}"><option value="">—</option>${options}</select>` +
+    `<input data-pt="${i}" placeholder="得点" style="width:100%;margin-top:6px"></div>`).join('');
+}
+
+async function saveResult() {
+  const t = DB.tournaments.find(x => x.id === $('resTour').value); if (!t) return msg('msgResult', '先选比赛', false);
+  const half = Number($('resHalf').value);
+  if (!half) return msg('msgResult', '填半庄号', false);
+  const entries = [];
+  for (let i = 0; i < 4; i++) {
+    const sel = document.querySelector(`select[data-seat="${i}"]`).value;
+    const pt = document.querySelector(`input[data-pt="${i}"]`).value;
+    if (!sel || pt === '') return msg('msgResult', '四位选手和得点都要填', false);
+    entries.push({ playerId: sel, pt: Number(pt) });
+  }
+  try {
+    const r = await api(`/api/tournaments/${t.id}/results`, { half, date: $('resDate').value || new Date().toISOString().slice(0,10), entries });
+    msg('msgResult', `第 ${half} 半庄已保存，共 ${r.count} 条`, true);
+    await loadAll();
+  } catch (e) { msg('msgResult', e.message, false); }
+}
+
+$('token').value = localStorage.getItem('ll_admin_token') || '';
+loadAll();
+</script>
+</body>
+</html>

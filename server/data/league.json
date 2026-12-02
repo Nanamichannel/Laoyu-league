@@ -1,0 +1,3163 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-02T13:53:41.814Z",
+ "activeTournamentId": "t_laoyu_2026_10",
+ "players": [
+  {
+   "id": "p_95caee64",
+   "name": "飞鹰",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_909b3125",
+   "name": "竹鼠",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_788e1121",
+   "name": "狮子兔",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_34c62d23",
+   "name": "羊驼",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_3476eb77",
+   "name": "水吉",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_9f1a342a",
+   "name": "淞星",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_9162195a",
+   "name": "miomio",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_06439814",
+   "name": "还请打上花火",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_cb1eb407",
+   "name": "傅里叶变换",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_ec8e88ba",
+   "name": "卷柏",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_d68c1ad4",
+   "name": "阿森纳",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_b27ab253",
+   "name": "zjPolaris",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_c0ed5b8e",
+   "name": "天黑",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_96bd97c6",
+   "name": "yuruko13",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_c7c2dd98",
+   "name": "伊吹萃香",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_31190285",
+   "name": "神秘之梦幻",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_d50a4528",
+   "name": "neal",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_8be6d84f",
+   "name": "谁摸我的尾巴",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_37b9c3e5",
+   "name": "知弦",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_a1b7fb4c",
+   "name": "楠",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_5409bc1e",
+   "name": "xiaoyu",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_988cbccb",
+   "name": "辞浅",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_c53d2f1a",
+   "name": "boom",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_a8e38fe0",
+   "name": "呆呆兽",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_952ce7cd",
+   "name": "爱喝蒙牛z",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_0c4b6ac0",
+   "name": "咸鱼",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_0ea70af1",
+   "name": "快麻",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_b278a68a",
+   "name": "六元",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_78588c09",
+   "name": "十七站台",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_747c8a33",
+   "name": "十一",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_16a9a54d",
+   "name": "joe",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_d6b46d32",
+   "name": "miki",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_30fd5d5d",
+   "name": "月零",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_ecaadb1a",
+   "name": "heriihang",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_540098a1",
+   "name": "小狂人",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "id": "p_bca9764b",
+   "name": "roger1",
+   "createdAt": "2026-10-01T00:00:00.000Z"
+  }
+ ],
+ "tournaments": [
+  {
+   "id": "t_laoyu_2026_10",
+   "name": "捞鱼雀庄10月团队赛",
+   "stage": "regular",
+   "season": "2026",
+   "createdAt": "2026-10-01T00:00:00.000Z",
+   "teams": [
+    {
+     "id": "A",
+     "name": "动物园",
+     "playerIds": [
+      "p_95caee64",
+      "p_909b3125",
+      "p_788e1121",
+      "p_34c62d23",
+      "p_3476eb77"
+     ]
+    },
+    {
+     "id": "B",
+     "name": "叠词词",
+     "playerIds": [
+      "p_9f1a342a",
+      "p_9162195a",
+      "p_06439814",
+      "p_cb1eb407",
+      "p_ec8e88ba"
+     ]
+    },
+    {
+     "id": "C",
+     "name": "吃一好难",
+     "playerIds": [
+      "p_d68c1ad4",
+      "p_b27ab253",
+      "p_c0ed5b8e",
+      "p_96bd97c6"
+     ]
+    },
+    {
+     "id": "D",
+     "name": "猪死你",
+     "playerIds": [
+      "p_c7c2dd98",
+      "p_31190285",
+      "p_d50a4528",
+      "p_8be6d84f"
+     ]
+    },
+    {
+     "id": "E",
+     "name": "咸鱼难吃",
+     "playerIds": [
+      "p_37b9c3e5",
+      "p_a1b7fb4c",
+      "p_5409bc1e",
+      "p_988cbccb"
+     ]
+    },
+    {
+     "id": "F",
+     "name": "立直一发放铳",
+     "playerIds": [
+      "p_c53d2f1a",
+      "p_a8e38fe0",
+      "p_952ce7cd",
+      "p_0c4b6ac0"
+     ]
+    },
+    {
+     "id": "G",
+     "name": "随便玩玩",
+     "playerIds": [
+      "p_0ea70af1",
+      "p_b278a68a",
+      "p_78588c09",
+      "p_747c8a33",
+      "p_16a9a54d"
+     ]
+    },
+    {
+     "id": "H",
+     "name": "无筋A死加精准点读",
+     "playerIds": [
+      "p_d6b46d32",
+      "p_30fd5d5d",
+      "p_ecaadb1a",
+      "p_540098a1",
+      "p_bca9764b"
+     ]
+    }
+   ],
+   "schedule": [
+    {
+     "stage": "regular",
+     "date": "2026-10-28",
+     "teams": [
+      "B",
+      "D",
+      "E",
+      "G"
+     ],
+     "halves": [
+      1,
+      2
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-10-29",
+     "teams": [
+      "A",
+      "C",
+      "F",
+      "H"
+     ],
+     "halves": [
+      3,
+      4
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-10-30",
+     "teams": [
+      "A",
+      "D",
+      "F",
+      "G"
+     ],
+     "halves": [
+      5,
+      6
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-10-31",
+     "teams": [
+      "B",
+      "C",
+      "E",
+      "H"
+     ],
+     "halves": [
+      7,
+      8
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-01",
+     "teams": [
+      "B",
+      "D",
+      "F",
+      "H"
+     ],
+     "halves": [
+      9,
+      10
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-02",
+     "teams": [
+      "A",
+      "C",
+      "E",
+      "G"
+     ],
+     "halves": [
+      11,
+      12
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-03",
+     "teams": [
+      "C",
+      "D",
+      "G",
+      "H"
+     ],
+     "halves": [
+      13,
+      14
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-04",
+     "teams": [
+      "A",
+      "B",
+      "E",
+      "F"
+     ],
+     "halves": [
+      15,
+      16
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-05",
+     "teams": [
+      "E",
+      "F",
+      "G",
+      "H"
+     ],
+     "halves": [
+      17,
+      18
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-06",
+     "teams": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "halves": [
+      19,
+      20
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-07",
+     "teams": [
+      "B",
+      "C",
+      "F",
+      "G"
+     ],
+     "halves": [
+      21,
+      22
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-08",
+     "teams": [
+      "A",
+      "D",
+      "E",
+      "H"
+     ],
+     "halves": [
+      23,
+      24
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-09",
+     "teams": [
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "halves": [
+      25,
+      26
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-10",
+     "teams": [
+      "A",
+      "B",
+      "G",
+      "H"
+     ],
+     "halves": [
+      27,
+      28
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-11",
+     "teams": [
+      "A",
+      "C",
+      "E",
+      "G"
+     ],
+     "halves": [
+      29,
+      30
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-12",
+     "teams": [
+      "B",
+      "D",
+      "F",
+      "H"
+     ],
+     "halves": [
+      31,
+      32
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-13",
+     "teams": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "halves": [
+      33,
+      34
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-14",
+     "teams": [
+      "E",
+      "F",
+      "G",
+      "H"
+     ],
+     "halves": [
+      35,
+      36
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-15",
+     "teams": [
+      "A",
+      "B",
+      "G",
+      "H"
+     ],
+     "halves": [
+      37,
+      38
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-16",
+     "teams": [
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "halves": [
+      39,
+      40
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-17",
+     "teams": [
+      "C",
+      "D",
+      "G",
+      "H"
+     ],
+     "halves": [
+      41,
+      42
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-18",
+     "teams": [
+      "A",
+      "B",
+      "E",
+      "F"
+     ],
+     "halves": [
+      43,
+      44
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-19",
+     "teams": [
+      "A",
+      "D",
+      "F",
+      "G"
+     ],
+     "halves": [
+      45,
+      46
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-20",
+     "teams": [
+      "B",
+      "C",
+      "E",
+      "H"
+     ],
+     "halves": [
+      47,
+      48
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-21",
+     "teams": [
+      "A",
+      "C",
+      "F",
+      "H"
+     ],
+     "halves": [
+      49,
+      50
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-22",
+     "teams": [
+      "B",
+      "D",
+      "E",
+      "G"
+     ],
+     "halves": [
+      51,
+      52
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-23",
+     "teams": [
+      "A",
+      "D",
+      "E",
+      "H"
+     ],
+     "halves": [
+      53,
+      54
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-24",
+     "teams": [
+      "B",
+      "C",
+      "F",
+      "G"
+     ],
+     "halves": [
+      55,
+      56
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-25",
+     "teams": [
+      "B",
+      "D",
+      "F",
+      "H"
+     ],
+     "halves": [
+      57,
+      58
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-26",
+     "teams": [
+      "A",
+      "C",
+      "E",
+      "G"
+     ],
+     "halves": [
+      59,
+      60
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-27",
+     "teams": [
+      "E",
+      "F",
+      "G",
+      "H"
+     ],
+     "halves": [
+      61,
+      62
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-28",
+     "teams": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "halves": [
+      63,
+      64
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-29",
+     "teams": [
+      "A",
+      "B",
+      "E",
+      "F"
+     ],
+     "halves": [
+      65,
+      66
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-11-30",
+     "teams": [
+      "C",
+      "D",
+      "G",
+      "H"
+     ],
+     "halves": [
+      67,
+      68
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-12-01",
+     "teams": [
+      "B",
+      "C",
+      "E",
+      "H"
+     ],
+     "halves": [
+      69,
+      70
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-12-02",
+     "teams": [
+      "A",
+      "D",
+      "F",
+      "G"
+     ],
+     "halves": [
+      71,
+      72
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-12-03",
+     "teams": [
+      "B",
+      "C",
+      "F",
+      "G"
+     ],
+     "halves": [
+      73,
+      74
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-12-04",
+     "teams": [
+      "A",
+      "D",
+      "E",
+      "H"
+     ],
+     "halves": [
+      75,
+      76
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-12-05",
+     "teams": [
+      "A",
+      "B",
+      "G",
+      "H"
+     ],
+     "halves": [
+      77,
+      78
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-12-06",
+     "teams": [
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "halves": [
+      79,
+      80
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-12-07",
+     "teams": [
+      "B",
+      "D",
+      "E",
+      "G"
+     ],
+     "halves": [
+      81,
+      82
+     ],
+     "time": ""
+    },
+    {
+     "stage": "regular",
+     "date": "2026-12-08",
+     "teams": [
+      "A",
+      "C",
+      "F",
+      "H"
+     ],
+     "halves": [
+      83,
+      84
+     ],
+     "time": ""
+    }
+   ],
+   "records": [
+    {
+     "half": 1,
+     "date": "2026-10-28",
+     "teamId": "E",
+     "playerId": "p_37b9c3e5",
+     "pt": 64.2,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 1,
+     "date": "2026-10-28",
+     "teamId": "G",
+     "playerId": "p_747c8a33",
+     "pt": 13.8,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 1,
+     "date": "2026-10-28",
+     "teamId": "D",
+     "playerId": "p_31190285",
+     "pt": -20.6,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 1,
+     "date": "2026-10-28",
+     "teamId": "B",
+     "playerId": "p_9162195a",
+     "pt": -57.4,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 2,
+     "date": "2026-10-28",
+     "teamId": "E",
+     "playerId": "p_37b9c3e5",
+     "pt": 69.3,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 2,
+     "date": "2026-10-28",
+     "teamId": "B",
+     "playerId": "p_9162195a",
+     "pt": 10.2,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 2,
+     "date": "2026-10-28",
+     "teamId": "D",
+     "playerId": "p_d50a4528",
+     "pt": -15.2,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 2,
+     "date": "2026-10-28",
+     "teamId": "G",
+     "playerId": "p_78588c09",
+     "pt": -64.3,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 3,
+     "date": "2026-10-29",
+     "teamId": "A",
+     "playerId": "p_95caee64",
+     "pt": 63.5,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 3,
+     "date": "2026-10-29",
+     "teamId": "F",
+     "playerId": "p_0c4b6ac0",
+     "pt": 2.4,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 3,
+     "date": "2026-10-29",
+     "teamId": "C",
+     "playerId": "p_96bd97c6",
+     "pt": -22.9,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 3,
+     "date": "2026-10-29",
+     "teamId": "H",
+     "playerId": "p_30fd5d5d",
+     "pt": -43,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 4,
+     "date": "2026-10-29",
+     "teamId": "H",
+     "playerId": "p_30fd5d5d",
+     "pt": 56.3,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 4,
+     "date": "2026-10-29",
+     "teamId": "F",
+     "playerId": "p_0c4b6ac0",
+     "pt": 6.3,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 4,
+     "date": "2026-10-29",
+     "teamId": "C",
+     "playerId": "p_96bd97c6",
+     "pt": -20.1,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 4,
+     "date": "2026-10-29",
+     "teamId": "A",
+     "playerId": "p_95caee64",
+     "pt": -42.5,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 5,
+     "date": "2026-10-30",
+     "teamId": "D",
+     "playerId": "p_c7c2dd98",
+     "pt": 76.2,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 5,
+     "date": "2026-10-30",
+     "teamId": "F",
+     "playerId": "p_c53d2f1a",
+     "pt": -2,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 5,
+     "date": "2026-10-30",
+     "teamId": "A",
+     "playerId": "p_788e1121",
+     "pt": -22.2,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 5,
+     "date": "2026-10-30",
+     "teamId": "G",
+     "playerId": "p_0ea70af1",
+     "pt": -62,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 6,
+     "date": "2026-10-30",
+     "teamId": "F",
+     "playerId": "p_c53d2f1a",
+     "pt": 68.8,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 6,
+     "date": "2026-10-30",
+     "teamId": "A",
+     "playerId": "p_788e1121",
+     "pt": 1,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 6,
+     "date": "2026-10-30",
+     "teamId": "D",
+     "playerId": "p_8be6d84f",
+     "pt": -24.2,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 6,
+     "date": "2026-10-30",
+     "teamId": "G",
+     "playerId": "p_0ea70af1",
+     "pt": -45.6,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 7,
+     "date": "2026-10-31",
+     "teamId": "H",
+     "playerId": "p_bca9764b",
+     "pt": 83.3,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 7,
+     "date": "2026-10-31",
+     "teamId": "E",
+     "playerId": "p_a1b7fb4c",
+     "pt": 38,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 7,
+     "date": "2026-10-31",
+     "teamId": "B",
+     "playerId": "p_9f1a342a",
+     "pt": -35.7,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 7,
+     "date": "2026-10-31",
+     "teamId": "C",
+     "playerId": "p_b27ab253",
+     "pt": -85.6,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 8,
+     "date": "2026-10-31",
+     "teamId": "C",
+     "playerId": "p_b27ab253",
+     "pt": 72.2,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 8,
+     "date": "2026-10-31",
+     "teamId": "B",
+     "playerId": "p_06439814",
+     "pt": 0.6,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 8,
+     "date": "2026-10-31",
+     "teamId": "E",
+     "playerId": "p_a1b7fb4c",
+     "pt": -25.3,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 8,
+     "date": "2026-10-31",
+     "teamId": "H",
+     "playerId": "p_bca9764b",
+     "pt": -47.5,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 9,
+     "date": "2026-11-01",
+     "teamId": "D",
+     "playerId": "p_8be6d84f",
+     "pt": 54.6,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 9,
+     "date": "2026-11-01",
+     "teamId": "H",
+     "playerId": "p_ecaadb1a",
+     "pt": 11.7,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 9,
+     "date": "2026-11-01",
+     "teamId": "F",
+     "playerId": "p_a8e38fe0",
+     "pt": -17.3,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 9,
+     "date": "2026-11-01",
+     "teamId": "B",
+     "playerId": "p_06439814",
+     "pt": -49,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 10,
+     "date": "2026-11-01",
+     "teamId": "H",
+     "playerId": "p_ecaadb1a",
+     "pt": 57.1,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 10,
+     "date": "2026-11-01",
+     "teamId": "B",
+     "playerId": "p_06439814",
+     "pt": 17,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 10,
+     "date": "2026-11-01",
+     "teamId": "F",
+     "playerId": "p_a8e38fe0",
+     "pt": -43.2,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 10,
+     "date": "2026-11-01",
+     "teamId": "D",
+     "playerId": "p_c7c2dd98",
+     "pt": -50.9,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 11,
+     "date": "2026-11-02",
+     "teamId": "C",
+     "playerId": "p_c0ed5b8e",
+     "pt": 68.4,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 11,
+     "date": "2026-11-02",
+     "teamId": "G",
+     "playerId": "p_16a9a54d",
+     "pt": 7.3,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 11,
+     "date": "2026-11-02",
+     "teamId": "E",
+     "playerId": "p_5409bc1e",
+     "pt": -21.6,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 11,
+     "date": "2026-11-02",
+     "teamId": "A",
+     "playerId": "p_34c62d23",
+     "pt": -54.1,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 12,
+     "date": "2026-11-02",
+     "teamId": "E",
+     "playerId": "p_5409bc1e",
+     "pt": 67.6,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 12,
+     "date": "2026-11-02",
+     "teamId": "C",
+     "playerId": "p_c0ed5b8e",
+     "pt": 9,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 12,
+     "date": "2026-11-02",
+     "teamId": "A",
+     "playerId": "p_34c62d23",
+     "pt": -27.8,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 12,
+     "date": "2026-11-02",
+     "teamId": "G",
+     "playerId": "p_16a9a54d",
+     "pt": -48.8,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 13,
+     "date": "2026-11-03",
+     "teamId": "C",
+     "playerId": "p_d68c1ad4",
+     "pt": 79.2,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 13,
+     "date": "2026-11-03",
+     "teamId": "H",
+     "playerId": "p_d6b46d32",
+     "pt": 7.6,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 13,
+     "date": "2026-11-03",
+     "teamId": "D",
+     "playerId": "p_c7c2dd98",
+     "pt": -14.7,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 13,
+     "date": "2026-11-03",
+     "teamId": "G",
+     "playerId": "p_b278a68a",
+     "pt": -72.1,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 14,
+     "date": "2026-11-03",
+     "teamId": "G",
+     "playerId": "p_b278a68a",
+     "pt": 54,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 14,
+     "date": "2026-11-03",
+     "teamId": "C",
+     "playerId": "p_d68c1ad4",
+     "pt": 13.7,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 14,
+     "date": "2026-11-03",
+     "teamId": "D",
+     "playerId": "p_d50a4528",
+     "pt": -21.7,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 14,
+     "date": "2026-11-03",
+     "teamId": "H",
+     "playerId": "p_540098a1",
+     "pt": -46,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 15,
+     "date": "2026-11-04",
+     "teamId": "A",
+     "playerId": "p_909b3125",
+     "pt": 67.2,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 15,
+     "date": "2026-11-04",
+     "teamId": "E",
+     "playerId": "p_a1b7fb4c",
+     "pt": 26.2,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 15,
+     "date": "2026-11-04",
+     "teamId": "B",
+     "playerId": "p_ec8e88ba",
+     "pt": -21.5,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 15,
+     "date": "2026-11-04",
+     "teamId": "F",
+     "playerId": "p_0c4b6ac0",
+     "pt": -71.9,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 16,
+     "date": "2026-11-04",
+     "teamId": "A",
+     "playerId": "p_3476eb77",
+     "pt": 64,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 16,
+     "date": "2026-11-04",
+     "teamId": "B",
+     "playerId": "p_cb1eb407",
+     "pt": 19.8,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 16,
+     "date": "2026-11-04",
+     "teamId": "E",
+     "playerId": "p_37b9c3e5",
+     "pt": -28.5,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 16,
+     "date": "2026-11-04",
+     "teamId": "F",
+     "playerId": "p_0c4b6ac0",
+     "pt": -55.3,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 17,
+     "date": "2026-11-05",
+     "teamId": "G",
+     "playerId": "p_747c8a33",
+     "pt": 57.1,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 17,
+     "date": "2026-11-05",
+     "teamId": "E",
+     "playerId": "p_5409bc1e",
+     "pt": 9.8,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 17,
+     "date": "2026-11-05",
+     "teamId": "H",
+     "playerId": "p_d6b46d32",
+     "pt": -12.6,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 17,
+     "date": "2026-11-05",
+     "teamId": "F",
+     "playerId": "p_c53d2f1a",
+     "pt": -54.3,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 18,
+     "date": "2026-11-05",
+     "teamId": "E",
+     "playerId": "p_5409bc1e",
+     "pt": 50.4,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 18,
+     "date": "2026-11-05",
+     "teamId": "G",
+     "playerId": "p_747c8a33",
+     "pt": 9.6,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 18,
+     "date": "2026-11-05",
+     "teamId": "H",
+     "playerId": "p_d6b46d32",
+     "pt": -19.5,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 18,
+     "date": "2026-11-05",
+     "teamId": "F",
+     "playerId": "p_c53d2f1a",
+     "pt": -40.5,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 19,
+     "date": "2026-11-06",
+     "teamId": "C",
+     "playerId": "p_b27ab253",
+     "pt": 52.2,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 19,
+     "date": "2026-11-06",
+     "teamId": "B",
+     "playerId": "p_9f1a342a",
+     "pt": 5.9,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 19,
+     "date": "2026-11-06",
+     "teamId": "A",
+     "playerId": "p_788e1121",
+     "pt": -16.7,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 19,
+     "date": "2026-11-06",
+     "teamId": "D",
+     "playerId": "p_31190285",
+     "pt": -41.4,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 20,
+     "date": "2026-11-06",
+     "teamId": "C",
+     "playerId": "p_96bd97c6",
+     "pt": 60.7,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 20,
+     "date": "2026-11-06",
+     "teamId": "A",
+     "playerId": "p_95caee64",
+     "pt": 9.2,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 20,
+     "date": "2026-11-06",
+     "teamId": "B",
+     "playerId": "p_9f1a342a",
+     "pt": -22.4,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 20,
+     "date": "2026-11-06",
+     "teamId": "D",
+     "playerId": "p_d50a4528",
+     "pt": -47.5,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 21,
+     "date": "2026-11-07",
+     "teamId": "G",
+     "playerId": "p_747c8a33",
+     "pt": 75.3,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 21,
+     "date": "2026-11-07",
+     "teamId": "B",
+     "playerId": "p_cb1eb407",
+     "pt": 19.9,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 21,
+     "date": "2026-11-07",
+     "teamId": "C",
+     "playerId": "p_b27ab253",
+     "pt": -18.4,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 21,
+     "date": "2026-11-07",
+     "teamId": "F",
+     "playerId": "p_a8e38fe0",
+     "pt": -76.8,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 22,
+     "date": "2026-11-07",
+     "teamId": "C",
+     "playerId": "p_96bd97c6",
+     "pt": 70.1,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 22,
+     "date": "2026-11-07",
+     "teamId": "F",
+     "playerId": "p_952ce7cd",
+     "pt": 14.4,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 22,
+     "date": "2026-11-07",
+     "teamId": "G",
+     "playerId": "p_747c8a33",
+     "pt": -22.5,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 22,
+     "date": "2026-11-07",
+     "teamId": "B",
+     "playerId": "p_cb1eb407",
+     "pt": -62,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 23,
+     "date": "2026-11-08",
+     "teamId": "H",
+     "playerId": "p_540098a1",
+     "pt": 90.1,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 23,
+     "date": "2026-11-08",
+     "teamId": "A",
+     "playerId": "p_3476eb77",
+     "pt": -2.1,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 23,
+     "date": "2026-11-08",
+     "teamId": "E",
+     "playerId": "p_988cbccb",
+     "pt": -26.8,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 23,
+     "date": "2026-11-08",
+     "teamId": "D",
+     "playerId": "p_8be6d84f",
+     "pt": -61.2,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 24,
+     "date": "2026-11-08",
+     "teamId": "E",
+     "playerId": "p_988cbccb",
+     "pt": 114.5,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 24,
+     "date": "2026-11-08",
+     "teamId": "A",
+     "playerId": "p_3476eb77",
+     "pt": 7.1,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 24,
+     "date": "2026-11-08",
+     "teamId": "H",
+     "playerId": "p_540098a1",
+     "pt": -48.1,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 24,
+     "date": "2026-11-08",
+     "teamId": "D",
+     "playerId": "p_8be6d84f",
+     "pt": -73.5,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 25,
+     "date": "2026-11-09",
+     "teamId": "D",
+     "playerId": "p_c7c2dd98",
+     "pt": 76.6,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 25,
+     "date": "2026-11-09",
+     "teamId": "E",
+     "playerId": "p_a1b7fb4c",
+     "pt": 6.6,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 25,
+     "date": "2026-11-09",
+     "teamId": "C",
+     "playerId": "p_c0ed5b8e",
+     "pt": -26.2,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 25,
+     "date": "2026-11-09",
+     "teamId": "F",
+     "playerId": "p_952ce7cd",
+     "pt": -57,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 26,
+     "date": "2026-11-09",
+     "teamId": "F",
+     "playerId": "p_952ce7cd",
+     "pt": 58.5,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 26,
+     "date": "2026-11-09",
+     "teamId": "D",
+     "playerId": "p_c7c2dd98",
+     "pt": 7.4,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 26,
+     "date": "2026-11-09",
+     "teamId": "C",
+     "playerId": "p_c0ed5b8e",
+     "pt": -21.3,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 26,
+     "date": "2026-11-09",
+     "teamId": "E",
+     "playerId": "p_5409bc1e",
+     "pt": -44.6,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 27,
+     "date": "2026-11-10",
+     "teamId": "G",
+     "playerId": "p_78588c09",
+     "pt": 70,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 27,
+     "date": "2026-11-10",
+     "teamId": "H",
+     "playerId": "p_30fd5d5d",
+     "pt": 6.8,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 27,
+     "date": "2026-11-10",
+     "teamId": "B",
+     "playerId": "p_9162195a",
+     "pt": -19.1,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 27,
+     "date": "2026-11-10",
+     "teamId": "A",
+     "playerId": "p_34c62d23",
+     "pt": -57.7,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 28,
+     "date": "2026-11-10",
+     "teamId": "A",
+     "playerId": "p_909b3125",
+     "pt": 82.7,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 28,
+     "date": "2026-11-10",
+     "teamId": "H",
+     "playerId": "p_30fd5d5d",
+     "pt": 19.8,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 28,
+     "date": "2026-11-10",
+     "teamId": "G",
+     "playerId": "p_78588c09",
+     "pt": -26.4,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 28,
+     "date": "2026-11-10",
+     "teamId": "B",
+     "playerId": "p_9162195a",
+     "pt": -76.1,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 29,
+     "date": "2026-11-11",
+     "teamId": "C",
+     "playerId": "p_d68c1ad4",
+     "pt": 70.8,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 29,
+     "date": "2026-11-11",
+     "teamId": "E",
+     "playerId": "p_37b9c3e5",
+     "pt": 26,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 29,
+     "date": "2026-11-11",
+     "teamId": "A",
+     "playerId": "p_95caee64",
+     "pt": -26,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 29,
+     "date": "2026-11-11",
+     "teamId": "G",
+     "playerId": "p_b278a68a",
+     "pt": -70.8,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 30,
+     "date": "2026-11-11",
+     "teamId": "E",
+     "playerId": "p_37b9c3e5",
+     "pt": 73.9,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 30,
+     "date": "2026-11-11",
+     "teamId": "A",
+     "playerId": "p_95caee64",
+     "pt": 9.3,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 30,
+     "date": "2026-11-11",
+     "teamId": "G",
+     "playerId": "p_78588c09",
+     "pt": -21.7,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 30,
+     "date": "2026-11-11",
+     "teamId": "C",
+     "playerId": "p_d68c1ad4",
+     "pt": -61.5,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 31,
+     "date": "2026-11-12",
+     "teamId": "H",
+     "playerId": "p_d6b46d32",
+     "pt": 70.8,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 31,
+     "date": "2026-11-12",
+     "teamId": "F",
+     "playerId": "p_c53d2f1a",
+     "pt": 15.4,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 31,
+     "date": "2026-11-12",
+     "teamId": "B",
+     "playerId": "p_ec8e88ba",
+     "pt": -28,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 31,
+     "date": "2026-11-12",
+     "teamId": "D",
+     "playerId": "p_d50a4528",
+     "pt": -58.2,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 32,
+     "date": "2026-11-12",
+     "teamId": "D",
+     "playerId": "p_d50a4528",
+     "pt": 60,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 32,
+     "date": "2026-11-12",
+     "teamId": "F",
+     "playerId": "p_c53d2f1a",
+     "pt": 9.1,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 32,
+     "date": "2026-11-12",
+     "teamId": "B",
+     "playerId": "p_cb1eb407",
+     "pt": -17.4,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 32,
+     "date": "2026-11-12",
+     "teamId": "H",
+     "playerId": "p_d6b46d32",
+     "pt": -51.7,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 33,
+     "date": "2026-11-13",
+     "teamId": "B",
+     "playerId": "p_06439814",
+     "pt": 75.8,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 33,
+     "date": "2026-11-13",
+     "teamId": "A",
+     "playerId": "p_788e1121",
+     "pt": 1.5,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 33,
+     "date": "2026-11-13",
+     "teamId": "C",
+     "playerId": "p_b27ab253",
+     "pt": -20.9,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 33,
+     "date": "2026-11-13",
+     "teamId": "D",
+     "playerId": "p_31190285",
+     "pt": -56.4,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 34,
+     "date": "2026-11-13",
+     "teamId": "B",
+     "playerId": "p_06439814",
+     "pt": 58.7,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 34,
+     "date": "2026-11-13",
+     "teamId": "D",
+     "playerId": "p_31190285",
+     "pt": 15.8,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 34,
+     "date": "2026-11-13",
+     "teamId": "C",
+     "playerId": "p_b27ab253",
+     "pt": -26.8,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 34,
+     "date": "2026-11-13",
+     "teamId": "A",
+     "playerId": "p_788e1121",
+     "pt": -48.3,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 35,
+     "date": "2026-11-14",
+     "teamId": "H",
+     "playerId": "p_bca9764b",
+     "pt": 53.4,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 35,
+     "date": "2026-11-14",
+     "teamId": "E",
+     "playerId": "p_5409bc1e",
+     "pt": 9.5,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 35,
+     "date": "2026-11-14",
+     "teamId": "F",
+     "playerId": "p_0c4b6ac0",
+     "pt": -20.2,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 35,
+     "date": "2026-11-14",
+     "teamId": "G",
+     "playerId": "p_0ea70af1",
+     "pt": -42.7,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 36,
+     "date": "2026-11-14",
+     "teamId": "H",
+     "playerId": "p_bca9764b",
+     "pt": 53.7,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 36,
+     "date": "2026-11-14",
+     "teamId": "F",
+     "playerId": "p_0c4b6ac0",
+     "pt": 13.4,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 36,
+     "date": "2026-11-14",
+     "teamId": "G",
+     "playerId": "p_0ea70af1",
+     "pt": -21.5,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 36,
+     "date": "2026-11-14",
+     "teamId": "E",
+     "playerId": "p_5409bc1e",
+     "pt": -45.6,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 37,
+     "date": "2026-11-15",
+     "teamId": "G",
+     "playerId": "p_b278a68a",
+     "pt": 50.2,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 37,
+     "date": "2026-11-15",
+     "teamId": "H",
+     "playerId": "p_540098a1",
+     "pt": 8.6,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 37,
+     "date": "2026-11-15",
+     "teamId": "A",
+     "playerId": "p_3476eb77",
+     "pt": -16.7,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 37,
+     "date": "2026-11-15",
+     "teamId": "B",
+     "playerId": "p_9f1a342a",
+     "pt": -42.1,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 38,
+     "date": "2026-11-15",
+     "teamId": "B",
+     "playerId": "p_cb1eb407",
+     "pt": 58.4,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 38,
+     "date": "2026-11-15",
+     "teamId": "G",
+     "playerId": "p_b278a68a",
+     "pt": 10.6,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 38,
+     "date": "2026-11-15",
+     "teamId": "A",
+     "playerId": "p_3476eb77",
+     "pt": -20,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 38,
+     "date": "2026-11-15",
+     "teamId": "H",
+     "playerId": "p_540098a1",
+     "pt": -49,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 39,
+     "date": "2026-11-16",
+     "teamId": "E",
+     "playerId": "p_a1b7fb4c",
+     "pt": 63.4,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 39,
+     "date": "2026-11-16",
+     "teamId": "D",
+     "playerId": "p_d50a4528",
+     "pt": 9.6,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 39,
+     "date": "2026-11-16",
+     "teamId": "F",
+     "playerId": "p_952ce7cd",
+     "pt": -15.7,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 39,
+     "date": "2026-11-16",
+     "teamId": "C",
+     "playerId": "p_96bd97c6",
+     "pt": -57.3,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 40,
+     "date": "2026-11-16",
+     "teamId": "D",
+     "playerId": "p_d50a4528",
+     "pt": 68.4,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 40,
+     "date": "2026-11-16",
+     "teamId": "F",
+     "playerId": "p_952ce7cd",
+     "pt": 5,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 40,
+     "date": "2026-11-16",
+     "teamId": "E",
+     "playerId": "p_37b9c3e5",
+     "pt": -21.9,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 40,
+     "date": "2026-11-16",
+     "teamId": "C",
+     "playerId": "p_96bd97c6",
+     "pt": -51.5,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 41,
+     "date": "2026-11-17",
+     "teamId": "H",
+     "playerId": "p_ecaadb1a",
+     "pt": 65,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 41,
+     "date": "2026-11-17",
+     "teamId": "D",
+     "playerId": "p_c7c2dd98",
+     "pt": 6.5,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 41,
+     "date": "2026-11-17",
+     "teamId": "G",
+     "playerId": "p_747c8a33",
+     "pt": -23,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 41,
+     "date": "2026-11-17",
+     "teamId": "C",
+     "playerId": "p_c0ed5b8e",
+     "pt": -48.5,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 42,
+     "date": "2026-11-17",
+     "teamId": "C",
+     "playerId": "p_c0ed5b8e",
+     "pt": 73.2,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 42,
+     "date": "2026-11-17",
+     "teamId": "D",
+     "playerId": "p_c7c2dd98",
+     "pt": 8.5,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 42,
+     "date": "2026-11-17",
+     "teamId": "H",
+     "playerId": "p_ecaadb1a",
+     "pt": -27.8,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 42,
+     "date": "2026-11-17",
+     "teamId": "G",
+     "playerId": "p_747c8a33",
+     "pt": -53.9,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 43,
+     "date": "2026-11-18",
+     "teamId": "B",
+     "playerId": "p_ec8e88ba",
+     "pt": 74.8,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 43,
+     "date": "2026-11-18",
+     "teamId": "E",
+     "playerId": "p_988cbccb",
+     "pt": 29.2,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 43,
+     "date": "2026-11-18",
+     "teamId": "A",
+     "playerId": "p_909b3125",
+     "pt": -34.3,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 43,
+     "date": "2026-11-18",
+     "teamId": "F",
+     "playerId": "p_0c4b6ac0",
+     "pt": -69.7,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 44,
+     "date": "2026-11-18",
+     "teamId": "E",
+     "playerId": "p_988cbccb",
+     "pt": 74.6,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 44,
+     "date": "2026-11-18",
+     "teamId": "F",
+     "playerId": "p_952ce7cd",
+     "pt": 13.1,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 44,
+     "date": "2026-11-18",
+     "teamId": "A",
+     "playerId": "p_3476eb77",
+     "pt": -30.5,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 44,
+     "date": "2026-11-18",
+     "teamId": "B",
+     "playerId": "p_ec8e88ba",
+     "pt": -57.2,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 45,
+     "date": "2026-11-19",
+     "teamId": "G",
+     "playerId": "p_b278a68a",
+     "pt": 53.1,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 45,
+     "date": "2026-11-19",
+     "teamId": "F",
+     "playerId": "p_c53d2f1a",
+     "pt": 9,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 45,
+     "date": "2026-11-19",
+     "teamId": "D",
+     "playerId": "p_d50a4528",
+     "pt": -18.5,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 45,
+     "date": "2026-11-19",
+     "teamId": "A",
+     "playerId": "p_788e1121",
+     "pt": -43.6,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 46,
+     "date": "2026-11-19",
+     "teamId": "G",
+     "playerId": "p_b278a68a",
+     "pt": 61,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 46,
+     "date": "2026-11-19",
+     "teamId": "F",
+     "playerId": "p_c53d2f1a",
+     "pt": 12.7,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 46,
+     "date": "2026-11-19",
+     "teamId": "A",
+     "playerId": "p_95caee64",
+     "pt": -26.7,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 46,
+     "date": "2026-11-19",
+     "teamId": "D",
+     "playerId": "p_d50a4528",
+     "pt": -47,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 47,
+     "date": "2026-11-20",
+     "teamId": "E",
+     "playerId": "p_988cbccb",
+     "pt": 60.4,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 47,
+     "date": "2026-11-20",
+     "teamId": "C",
+     "playerId": "p_b27ab253",
+     "pt": 15.2,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 47,
+     "date": "2026-11-20",
+     "teamId": "H",
+     "playerId": "p_d6b46d32",
+     "pt": -21.8,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 47,
+     "date": "2026-11-20",
+     "teamId": "B",
+     "playerId": "p_06439814",
+     "pt": -53.8,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 48,
+     "date": "2026-11-20",
+     "teamId": "E",
+     "playerId": "p_988cbccb",
+     "pt": 89.3,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 48,
+     "date": "2026-11-20",
+     "teamId": "B",
+     "playerId": "p_cb1eb407",
+     "pt": 7.2,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 48,
+     "date": "2026-11-20",
+     "teamId": "H",
+     "playerId": "p_d6b46d32",
+     "pt": -14.3,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 48,
+     "date": "2026-11-20",
+     "teamId": "C",
+     "playerId": "p_b27ab253",
+     "pt": -82.2,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 49,
+     "date": "2026-11-21",
+     "teamId": "A",
+     "playerId": "p_34c62d23",
+     "pt": 80,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 49,
+     "date": "2026-11-21",
+     "teamId": "F",
+     "playerId": "p_c53d2f1a",
+     "pt": -2.6,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 49,
+     "date": "2026-11-21",
+     "teamId": "H",
+     "playerId": "p_d6b46d32",
+     "pt": -26.6,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 49,
+     "date": "2026-11-21",
+     "teamId": "C",
+     "playerId": "p_d68c1ad4",
+     "pt": -50.8,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 50,
+     "date": "2026-11-21",
+     "teamId": "H",
+     "playerId": "p_30fd5d5d",
+     "pt": 54.8,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 50,
+     "date": "2026-11-21",
+     "teamId": "C",
+     "playerId": "p_d68c1ad4",
+     "pt": 6.7,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 50,
+     "date": "2026-11-21",
+     "teamId": "A",
+     "playerId": "p_3476eb77",
+     "pt": -17.9,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 50,
+     "date": "2026-11-21",
+     "teamId": "F",
+     "playerId": "p_c53d2f1a",
+     "pt": -43.6,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 51,
+     "date": "2026-11-22",
+     "teamId": "G",
+     "playerId": "p_16a9a54d",
+     "pt": 69.2,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 51,
+     "date": "2026-11-22",
+     "teamId": "D",
+     "playerId": "p_31190285",
+     "pt": 27.2,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 51,
+     "date": "2026-11-22",
+     "teamId": "B",
+     "playerId": "p_9f1a342a",
+     "pt": -21.2,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 51,
+     "date": "2026-11-22",
+     "teamId": "E",
+     "playerId": "p_37b9c3e5",
+     "pt": -75.2,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 52,
+     "date": "2026-11-22",
+     "teamId": "G",
+     "playerId": "p_16a9a54d",
+     "pt": 63.1,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 52,
+     "date": "2026-11-22",
+     "teamId": "D",
+     "playerId": "p_31190285",
+     "pt": 10.4,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 52,
+     "date": "2026-11-22",
+     "teamId": "E",
+     "playerId": "p_37b9c3e5",
+     "pt": -26.6,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 52,
+     "date": "2026-11-22",
+     "teamId": "B",
+     "playerId": "p_9f1a342a",
+     "pt": -46.9,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 53,
+     "date": "2026-11-23",
+     "teamId": "E",
+     "playerId": "p_37b9c3e5",
+     "pt": 72.1,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 53,
+     "date": "2026-11-23",
+     "teamId": "H",
+     "playerId": "p_30fd5d5d",
+     "pt": 5.5,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 53,
+     "date": "2026-11-23",
+     "teamId": "D",
+     "playerId": "p_c7c2dd98",
+     "pt": -24.3,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 53,
+     "date": "2026-11-23",
+     "teamId": "A",
+     "playerId": "p_34c62d23",
+     "pt": -53.3,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 54,
+     "date": "2026-11-23",
+     "teamId": "D",
+     "playerId": "p_d50a4528",
+     "pt": 124.2,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 54,
+     "date": "2026-11-23",
+     "teamId": "A",
+     "playerId": "p_95caee64",
+     "pt": 6.3,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 54,
+     "date": "2026-11-23",
+     "teamId": "H",
+     "playerId": "p_30fd5d5d",
+     "pt": -34.4,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 54,
+     "date": "2026-11-23",
+     "teamId": "E",
+     "playerId": "p_5409bc1e",
+     "pt": -96.1,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 55,
+     "date": "2026-11-24",
+     "teamId": "C",
+     "playerId": "p_c0ed5b8e",
+     "pt": 69.3,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 55,
+     "date": "2026-11-24",
+     "teamId": "B",
+     "playerId": "p_06439814",
+     "pt": 9.8,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 55,
+     "date": "2026-11-24",
+     "teamId": "F",
+     "playerId": "p_a8e38fe0",
+     "pt": -20.1,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 55,
+     "date": "2026-11-24",
+     "teamId": "G",
+     "playerId": "p_0ea70af1",
+     "pt": -59,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 56,
+     "date": "2026-11-24",
+     "teamId": "B",
+     "playerId": "p_06439814",
+     "pt": 58.2,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 56,
+     "date": "2026-11-24",
+     "teamId": "C",
+     "playerId": "p_c0ed5b8e",
+     "pt": 11.3,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 56,
+     "date": "2026-11-24",
+     "teamId": "G",
+     "playerId": "p_0ea70af1",
+     "pt": -12.9,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 56,
+     "date": "2026-11-24",
+     "teamId": "F",
+     "playerId": "p_a8e38fe0",
+     "pt": -56.6,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 57,
+     "date": "2026-11-25",
+     "teamId": "B",
+     "playerId": "p_ec8e88ba",
+     "pt": 74.4,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 57,
+     "date": "2026-11-25",
+     "teamId": "D",
+     "playerId": "p_c7c2dd98",
+     "pt": 10.6,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 57,
+     "date": "2026-11-25",
+     "teamId": "H",
+     "playerId": "p_d6b46d32",
+     "pt": -42.5,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 57,
+     "date": "2026-11-25",
+     "teamId": "F",
+     "playerId": "p_952ce7cd",
+     "pt": -42.5,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 58,
+     "date": "2026-11-25",
+     "teamId": "F",
+     "playerId": "p_952ce7cd",
+     "pt": 74.9,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 58,
+     "date": "2026-11-25",
+     "teamId": "D",
+     "playerId": "p_8be6d84f",
+     "pt": 14.7,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 58,
+     "date": "2026-11-25",
+     "teamId": "H",
+     "playerId": "p_540098a1",
+     "pt": -26.1,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 58,
+     "date": "2026-11-25",
+     "teamId": "B",
+     "playerId": "p_ec8e88ba",
+     "pt": -63.5,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 59,
+     "date": "2026-11-26",
+     "teamId": "A",
+     "playerId": "p_34c62d23",
+     "pt": 75.4,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 59,
+     "date": "2026-11-26",
+     "teamId": "E",
+     "playerId": "p_a1b7fb4c",
+     "pt": 28.8,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 59,
+     "date": "2026-11-26",
+     "teamId": "C",
+     "playerId": "p_c0ed5b8e",
+     "pt": -25,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 59,
+     "date": "2026-11-26",
+     "teamId": "G",
+     "playerId": "p_747c8a33",
+     "pt": -79.2,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 60,
+     "date": "2026-11-26",
+     "teamId": "G",
+     "playerId": "p_747c8a33",
+     "pt": 60.8,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 60,
+     "date": "2026-11-26",
+     "teamId": "E",
+     "playerId": "p_a1b7fb4c",
+     "pt": 3.6,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 60,
+     "date": "2026-11-26",
+     "teamId": "A",
+     "playerId": "p_34c62d23",
+     "pt": -19.1,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 60,
+     "date": "2026-11-26",
+     "teamId": "C",
+     "playerId": "p_c0ed5b8e",
+     "pt": -45.3,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 61,
+     "date": "2026-11-27",
+     "teamId": "H",
+     "playerId": "p_ecaadb1a",
+     "pt": 83.3,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 61,
+     "date": "2026-11-27",
+     "teamId": "G",
+     "playerId": "p_78588c09",
+     "pt": 9.9,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 61,
+     "date": "2026-11-27",
+     "teamId": "F",
+     "playerId": "p_952ce7cd",
+     "pt": -29.8,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 61,
+     "date": "2026-11-27",
+     "teamId": "E",
+     "playerId": "p_988cbccb",
+     "pt": -63.4,
+     "rank": 4,
+     "stage": "regular"
+    },
+    {
+     "half": 62,
+     "date": "2026-11-27",
+     "teamId": "E",
+     "playerId": "p_988cbccb",
+     "pt": 67.3,
+     "rank": 1,
+     "stage": "regular"
+    },
+    {
+     "half": 62,
+     "date": "2026-11-27",
+     "teamId": "G",
+     "playerId": "p_78588c09",
+     "pt": 21.5,
+     "rank": 2,
+     "stage": "regular"
+    },
+    {
+     "half": 62,
+     "date": "2026-11-27",
+     "teamId": "F",
+     "playerId": "p_a8e38fe0",
+     "pt": -23.3,
+     "rank": 3,
+     "stage": "regular"
+    },
+    {
+     "half": 62,
+     "date": "2026-11-27",
+     "teamId": "H",
+     "playerId": "p_ecaadb1a",
+     "pt": -65.5,
+     "rank": 4,
+     "stage": "regular"
+    }
+   ],
+   "notes": {
+    "2026-10-30": "第5半庄 boom 违规 −10 PT，已计入原始分数。",
+    "2026-11-01": "第10半庄额外 −20 PT，已包含于截图分数，不重复扣分。",
+    "regular:2026-10-30": "第5半庄 boom 违规 −10 PT，已计入原始分数。",
+    "regular:2026-11-01": "第10半庄额外 −20 PT，已包含于截图分数，不重复扣分。"
+   },
+   "phase": {
+    "active": "regular",
+    "closed": {
+     "regular": false,
+     "semi": false,
+     "final": false
+    },
+    "qualified": {}
+   }
+  }
+ ]
+}
