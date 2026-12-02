@@ -25,6 +25,41 @@ Page({
 
   onShow: function () {
     this.refreshData();
+    this.autoSyncCloud();
+  },
+
+  // 每次进首页都跟云端对一次（20 秒内不重复），失败不影响页面
+  autoSyncCloud: function () {
+    if (!remote.enabled()) return;
+    var now = Date.now();
+    if (this._lastSync && now - this._lastSync < 20000) return;
+    this._lastSync = now;
+    var that = this;
+    remote.fetchRemote(function () {
+      that.setData({ dataSourceText: remote.stateText() });
+    });
+  },
+
+  // 手动刷新：结果直接弹出来，用来确认数据到底从哪来的
+  onTapCloudRefresh: function () {
+    var that = this;
+    if (!remote.enabled()) {
+      wx.showToast({ title: '未配置云开发', icon: 'none' });
+      return;
+    }
+    this._lastSync = Date.now();
+    wx.showLoading({ title: '从云端拉取…', mask: true });
+    remote.fetchRemote(function (res) {
+      wx.hideLoading();
+      that.setData({ dataSourceText: remote.stateText() });
+      wx.showModal({
+        title: res.ok ? '已从云端更新' : '云端读取失败',
+        content: res.ok
+          ? '版本 v' + (res.data.version || 0) + '\\n选手 ' + res.data.players.length + ' 人 · 成绩 ' + res.data.records.length + ' 条'
+          : (res.message || '未知错误'),
+        showCancel: false
+      });
+    });
   },
 
   refreshData: function () {

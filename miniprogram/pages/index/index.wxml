@@ -211,5 +211,5 @@
     </view>
   </view>
 
-  <view class="data-source">{{dataSourceText}}</view>
+  <view class="data-source" bindtap="onTapCloudRefresh">{{dataSourceText}} · 点此刷新</view>
 </view>

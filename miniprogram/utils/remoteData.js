@@ -180,7 +180,15 @@ function meta() {
   return readMeta();
 }
 
-// 给页面看的文字：云开发 / 本地缓存 / 内置数据 (+ 错误)
+// 给页面看的文字：云开发 / 本地缓存 / 内置数据 (+ 版本、时间、错误)
+function fmtTime(iso) {
+  if (!iso) return '';
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  var p = function (n) { return n < 10 ? '0' + n : '' + n; };
+  return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
 function stateText() {
   var s = STATE;
   var label = s.source === 'cloud' ? '云开发'
@@ -188,6 +196,7 @@ function stateText() {
       : s.source === 'cache' ? '本地缓存' : '内置数据';
   var text = '数据源：' + label;
   if (s.version) text += ' · v' + s.version;
+  if (s.updatedAt) text += ' · ' + fmtTime(s.updatedAt);
   if (s.error && s.source !== 'cloud' && s.source !== 'http') text += '（' + s.error + '）';
   return text;
 }

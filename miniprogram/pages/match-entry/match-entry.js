@@ -504,9 +504,10 @@ Page({
     }
 
     // 同步到云开发，其他玩家的下一次打开就能看到
-    if (cloudApi.enabled() && auth.isAdmin()) {
+    if (cloudApi.enabled() && auth.isAdmin() && this.data.tid === store.BUILTIN_ID) {
       var adminPw = auth.getAdminPassword();
       if (adminPw) {
+        wx.showLoading({ title: '同步云端…', mask: true });
         cloudApi.saveResult({
           password: adminPw,
           half: hObj.half,
@@ -514,14 +515,21 @@ Page({
           stage: hObj.stage,
           entries: entries
         }, function (r) {
-          if (!r.ok) {
-            wx.showToast({ title: '云端同步失败：' + (r.message || ''), icon: 'none', duration: 3000 });
-          } else {
-            wx.showToast({ title: '已同步到云端', icon: 'success' });
-          }
+          wx.hideLoading();
+          wx.showModal({
+            title: r.ok ? '已同步到云端' : '云端同步失败',
+            content: r.ok
+              ? '第 ' + hObj.half + ' 半庄 ' + r.count + ' 条已写入，版本 v' + (r.version || 0) + '，其他手机刷新即可看到'
+              : (r.message || '未知错误'),
+            showCancel: false
+          });
         });
       } else {
-        wx.showToast({ title: '未验证管理员口令，仅存本机', icon: 'none', duration: 3000 });
+        wx.showModal({
+          title: '未同步到云端',
+          content: '本机已保存，但这次没有管理员口令，所以只存在这台手机上。\\n请到「我的」页用管理员密码重新登录后再录一次。',
+          showCancel: false
+        });
       }
     }
 
