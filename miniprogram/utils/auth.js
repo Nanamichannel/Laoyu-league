@@ -58,12 +58,34 @@ function clearAdminFlag() {
   } catch (e) {}
 }
 
-// 管理员口令只留在内存（给云函数校验用），不落盘
-function rememberAdminPassword(pw) {
+// 管理员口令：本机存一份，重启后仍能同步云端；退出登录时清除
+var ADMIN_PW_KEY = 'laoyu_admin_pw_v1';
+
+function setMemoryPassword(pw) {
   if (typeof getApp === 'function') {
     var app = getApp();
     if (app && app.globalData) app.globalData.adminPassword = pw || '';
   }
+}
+
+function rememberAdminPassword(pw) {
+  setMemoryPassword(pw);
+  try {
+    if (pw) {
+      wx.setStorageSync(ADMIN_PW_KEY, pw);
+    } else {
+      wx.removeStorageSync(ADMIN_PW_KEY);
+    }
+  } catch (e) {}
+}
+
+// 启动时把本机存的口令放回内存（仅当本机仍是管理员登录态）
+function restoreAdminPassword() {
+  if (!isAdmin()) return;
+  try {
+    var pw = wx.getStorageSync(ADMIN_PW_KEY) || '';
+    if (pw) setMemoryPassword(pw);
+  } catch (e) {}
 }
 
 function getAdminPassword() {
@@ -249,6 +271,7 @@ module.exports = {
   getCurrentPlayer: getCurrentPlayer,
   loginById: loginById,
   getAdminPassword: getAdminPassword,
+  restoreAdminPassword: restoreAdminPassword,
   verifyAdmin: verifyAdmin,
   logout: logout
 };
