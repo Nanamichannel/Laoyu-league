@@ -210,4 +210,6 @@
       </view>
     </view>
   </view>
+
+  <view class="data-source">{{dataSourceText}}</view>
 </view>

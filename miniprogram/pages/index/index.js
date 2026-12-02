@@ -1,5 +1,6 @@
 var stats = require('../../utils/stats.js');
 var auth = require('../../utils/auth.js');
+var remote = require('../../utils/remoteData.js');
 
 Page({
   data: {
@@ -45,6 +46,7 @@ Page({
       topPlayers: s.players.slice(0, 3),
       currentPlayer: currentPlayer,
       isAdmin: auth.isAdmin(),
+      dataSourceText: remote.stateText(),
       myTeam: myTeam,
       myNextMatch: myNextMatch
     });
