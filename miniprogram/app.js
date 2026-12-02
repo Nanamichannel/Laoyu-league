@@ -5,7 +5,7 @@ var remote = require('./utils/remoteData.js');
 App({
   globalData: {
     leagueName: 'L.LEAGUE',
-    version: '1.3.1',
+    version: '1.3.2',
     currentPlayerName: '',
     scheduleFilterIntent: ''
   },

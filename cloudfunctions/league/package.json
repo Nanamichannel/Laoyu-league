@@ -1,0 +1,9 @@
+{
+  "name": "league",
+  "version": "1.0.0",
+  "description": "L.LEAGUE 云函数：管理员录赛果、玩家头像",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -2,6 +2,8 @@
 //   1) 远程模式（config.API_BASE 非空）：上传到自己的服务器，全联赛可见、跨设备同步
 //   2) 本地模式（默认）：存到 USER_DATA_PATH，仅当前设备可见
 var config = require('../config.js');
+var remoteData = require('./remoteData.js');
+var cloudApi = require('./cloudApi.js');
 
 var MAP_KEY = 'laoyu_avatar_map_v1';
 var CACHE_KEY = 'laoyu_avatar_remote_cache_v1';
@@ -236,9 +238,39 @@ function saveLocal(name, tempFilePath, cb) {
 
 // ---------- 对外统一入口 ----------
 
-// 显示用 URL：远程优先，回落本地
+// 云开发：图片进云存储，文件 ID 写进快照的 avatars 映射（所有人可见）
+function uploadCloud(name, tempFilePath, cb) {
+  wx.cloud.uploadFile({
+    cloudPath: 'avatars/' + encodeURIComponent(name) + '.png',
+    filePath: tempFilePath,
+    success: function (res) {
+      var fileID = res && res.fileID;
+      if (!fileID) {
+        cb({ ok: false, message: '上传未返回 fileID' });
+        return;
+      }
+      cloudApi.saveAvatar({ name: name, fileID: fileID }, function (r) {
+        if (!r.ok) {
+          cb({ ok: false, message: r.message || '保存头像失败' });
+          return;
+        }
+        remoteData.setAvatar(name, fileID);
+        cb({ ok: true, url: fileID });
+      });
+    },
+    fail: function (err) {
+      cb({ ok: false, message: (err && err.errMsg) || '云存储上传失败' });
+    }
+  });
+}
+
+// 显示用 URL：云开发 > 自有服务器 > 本地
 function urlOf(name) {
   if (!name) return '';
+  if (cloudApi.enabled()) {
+    var r0 = remoteData.avatars()[name];
+    if (r0) return r0;
+  }
   if (remoteEnabled()) {
     var r = remoteUrlOf(name);
     if (r) return r;
@@ -257,7 +289,9 @@ function update(name, tempFilePath, cb) {
     cb({ ok: false, message: '没有拿到图片' });
     return;
   }
-  if (remoteEnabled()) {
+  if (cloudApi.enabled()) {
+    uploadCloud(name, tempFilePath, cb);
+  } else if (remoteEnabled()) {
     uploadRemote(name, tempFilePath, cb);
   } else {
     saveLocal(name, tempFilePath, cb);

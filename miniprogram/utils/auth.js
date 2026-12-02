@@ -58,6 +58,22 @@ function clearAdminFlag() {
   } catch (e) {}
 }
 
+// 管理员口令只留在内存（给云函数校验用），不落盘
+function rememberAdminPassword(pw) {
+  if (typeof getApp === 'function') {
+    var app = getApp();
+    if (app && app.globalData) app.globalData.adminPassword = pw || '';
+  }
+}
+
+function getAdminPassword() {
+  if (typeof getApp === 'function') {
+    var app = getApp();
+    if (app && app.globalData) return app.globalData.adminPassword || '';
+  }
+  return '';
+}
+
 // 本机绑定的选手 ID（退出登录不会清除，只有管理员密码验证通过后才换绑）
 function getBoundName() {
   try {
@@ -169,8 +185,10 @@ function loginById(rawInput, password) {
 
   if (isAdminName(p.name)) {
     markAdmin(p.name);
+    rememberAdminPassword(password);
   } else {
     clearAdminFlag();
+    rememberAdminPassword('');
   }
 
   // 登录成功即绑定本机（换绑其他 ID 才需要管理员密码）
@@ -200,11 +218,13 @@ function verifyAdmin(name, password) {
     return { ok: false, message: '管理员密码不正确' };
   }
   markAdmin(name);
+  rememberAdminPassword(password);
   return { ok: true };
 }
 
 function logout() {
   clearAdminFlag();
+  rememberAdminPassword('');
   var tid = store.getActiveTournamentId();
   var map = getMap();
   if (map[tid]) {
@@ -228,6 +248,7 @@ module.exports = {
   getCurrentPlayerName: getCurrentPlayerName,
   getCurrentPlayer: getCurrentPlayer,
   loginById: loginById,
+  getAdminPassword: getAdminPassword,
   verifyAdmin: verifyAdmin,
   logout: logout
 };

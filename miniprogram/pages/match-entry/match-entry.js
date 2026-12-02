@@ -2,6 +2,7 @@ var store = require('../../utils/leagueStore.js');
 var stats = require('../../utils/stats.js');
 var fmt = require('../../utils/format.js');
 var auth = require('../../utils/auth.js');
+var cloudApi = require('../../utils/cloudApi.js');
 
 function emptyRows() {
   var rows = [];
@@ -500,6 +501,28 @@ Page({
     if (!res.ok) {
       this.setData({ errorMsg: res.message });
       return;
+    }
+
+    // 同步到云开发，其他玩家的下一次打开就能看到
+    if (cloudApi.enabled() && auth.isAdmin()) {
+      var adminPw = auth.getAdminPassword();
+      if (adminPw) {
+        cloudApi.saveResult({
+          password: adminPw,
+          half: hObj.half,
+          date: hObj.date,
+          stage: hObj.stage,
+          entries: entries
+        }, function (r) {
+          if (!r.ok) {
+            wx.showToast({ title: '云端同步失败：' + (r.message || ''), icon: 'none', duration: 3000 });
+          } else {
+            wx.showToast({ title: '已同步到云端', icon: 'success' });
+          }
+        });
+      } else {
+        wx.showToast({ title: '未验证管理员口令，仅存本机', icon: 'none', duration: 3000 });
+      }
     }
 
     stats.invalidateCache();

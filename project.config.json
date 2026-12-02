@@ -1,6 +1,7 @@
 {
   "description": "L.LEAGUE 赛事中心 · 微信小程序",
   "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
   "compileType": "miniprogram",
   "appid": "wx72f19f5e0d52b35b",
   "projectname": "l-league-match-center",

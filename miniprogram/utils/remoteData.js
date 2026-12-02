@@ -9,6 +9,8 @@ var META_KEY = 'laoyu_remote_league_meta_v1';
 
 // 数据来源状态：页面底部展示，方便排查“到底读到云端没有”
 var STATE = { source: 'bundled', version: 0, updatedAt: '', error: '' };
+// 全联赛头像映射：{ 选手名: 云文件 fileID }
+var AVATARS = {};
 
 function setState(patch) {
   for (var k in patch) {
@@ -90,6 +92,7 @@ function apply(data, source) {
   if (!data || !Array.isArray(data.players) || !Array.isArray(data.records)) return false;
   var ok = store.setBaseLeague(data, data.name);
   if (!ok) return false;
+  AVATARS = (data && data.avatars) || {};
   stats.invalidateCache();
   setState({
     source: source || STATE.source,
@@ -198,5 +201,7 @@ module.exports = {
   meta: meta,
   state: state,
   stateText: stateText,
-  apply: apply
+  apply: apply,
+  avatars: function () { return AVATARS; },
+  setAvatar: function (name, fileID) { if (name && fileID) AVATARS[name] = fileID; }
 };
