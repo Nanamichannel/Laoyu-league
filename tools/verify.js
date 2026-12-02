@@ -245,6 +245,7 @@ function run() {
   const avatar = require(path.join(MP_DIR, 'utils/avatar.js'));
   const mpConfig = require(path.join(MP_DIR, 'config.js'));
   assert.strictEqual(typeof mpConfig.API_BASE, 'string', 'config.js 必须导出 API_BASE');
+  assert.strictEqual(typeof mpConfig.CLOUD_ENV, 'string', 'config.js 必须导出 CLOUD_ENV');
   assert.strictEqual(avatar.remoteEnabled(), false, '默认未配置服务，应为本地模式');
   assert.strictEqual(avatar.urlOf('知弦'), '', 'Avatar should be empty before upload');
   let savedAvatar = null;

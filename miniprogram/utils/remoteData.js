@@ -11,8 +11,47 @@ function baseUrl() {
   return String(config.API_BASE || '').replace(/\/+$/, '');
 }
 
+function cloudEnabled() {
+  return !!(config.CLOUD_ENV && typeof wx !== 'undefined' && wx.cloud);
+}
+
 function enabled() {
-  return !!baseUrl();
+  return cloudEnabled() || !!baseUrl();
+}
+
+var cloudInited = false;
+
+function initCloud() {
+  if (!cloudEnabled() || cloudInited) return;
+  wx.cloud.init({ env: config.CLOUD_ENV, traceUser: true });
+  cloudInited = true;
+}
+
+function saveCache(d) {
+  try {
+    wx.setStorageSync(CACHE_KEY, d);
+    wx.setStorageSync(META_KEY, { version: d.version || 0, updatedAt: d.updatedAt || '', at: Date.now() });
+  } catch (e) {}
+}
+
+// 云开发模式：读 snapshots/builtin 这一条快照，一次请求拿全量
+function fetchCloud(cb) {
+  initCloud();
+  wx.cloud.database().collection('snapshots').doc('builtin').get({
+    success: function (res) {
+      var d = res && res.data;
+      if (d && d.players && d.records) {
+        saveCache(d);
+        apply(d);
+        cb({ ok: true, data: d, source: 'cloud' });
+      } else {
+        cb({ ok: false, message: '快照格式异常' });
+      }
+    },
+    fail: function (err) {
+      cb({ ok: false, message: (err && err.errMsg) || '云数据库读取失败' });
+    }
+  });
 }
 
 function readCache() {
@@ -50,8 +89,12 @@ function loadCache() {
 // 拉取远端；成功写缓存
 function fetchRemote(cb) {
   cb = cb || function () {};
+  if (cloudEnabled()) {
+    fetchCloud(cb);
+    return;
+  }
   if (!enabled()) {
-    cb({ ok: false, message: '未配置数据服务' });
+    cb({ ok: false, message: '未配置数据源' });
     return;
   }
   wx.request({
@@ -84,6 +127,7 @@ function meta() {
 module.exports = {
   CACHE_KEY: CACHE_KEY,
   enabled: enabled,
+  cloudEnabled: cloudEnabled,
   loadCache: loadCache,
   fetchRemote: fetchRemote,
   meta: meta,
